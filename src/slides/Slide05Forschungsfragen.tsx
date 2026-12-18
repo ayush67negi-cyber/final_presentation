@@ -34,7 +34,7 @@ export default function Slide05Forschungsfragen({ index, total }: { index: numbe
         </span>
       </div>
 
-      <div className="mt-auto grid h-[468px] grid-cols-2 gap-6">
+      <div className="my-auto grid h-[468px] grid-cols-2 gap-6">
         {questions.map((item, i) => (
           <MorphCard key={item.n} slot={`card-slot-${i + 1}`} className="overflow-hidden">
             <div className="relative flex h-full flex-col p-7">

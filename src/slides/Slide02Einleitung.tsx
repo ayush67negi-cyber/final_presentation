@@ -41,7 +41,7 @@ export default function Slide02Einleitung({ index, total }: { index: number; tot
         <span className="kicker text-ink/25">Einleitung</span>
       </div>
 
-      <div className="mt-auto grid h-[452px] grid-cols-3 gap-6">
+      <div className="my-auto grid h-[452px] grid-cols-3 gap-6">
         {cards.map((c, i) => (
           <MorphCard key={c.n} slot={`card-slot-${i + 1}`} className="group overflow-hidden">
             <div className="flex h-full flex-col p-7">
