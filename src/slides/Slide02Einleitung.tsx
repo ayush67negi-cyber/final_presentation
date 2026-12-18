@@ -33,38 +33,35 @@ const cards: { n: string; title: string; text: string; tag: string; icon: Lucide
 
 export default function Slide02Einleitung({ index, total }: { index: number; total: number }) {
   return (
-    <SlideFrame meta={meta} index={index} total={total} size="md">
-      <div className="flex items-end justify-between">
-        <p className="serif max-w-[880px] text-[19px] leading-snug italic text-ink/55">
-          Drei Zugänge zu einem Thema, das meist nur als Geschichte der Männer erzählt wird.
-        </p>
-        <span className="kicker text-ink/25">Einleitung</span>
-      </div>
+    <SlideFrame meta={meta} index={index} total={total} size="sm">
+      <p className="ts-body max-w-[1080px] italic text-ink/60">
+        Drei Zugänge zu einem Thema, das meist nur als Geschichte der Männer erzählt wird.
+      </p>
 
-      <div className="my-auto grid h-[452px] grid-cols-3 gap-6">
+      <div className="my-auto grid grid-cols-3 gap-6">
         {cards.map((c, i) => (
-          <MorphCard key={c.n} slot={`card-slot-${i + 1}`} className="group overflow-hidden">
-            <div className="flex h-full flex-col p-7">
+          <MorphCard key={c.n} slot={`card-slot-${i + 1}`} className="group h-[520px] overflow-hidden">
+            <div className="flex h-full flex-col justify-center p-8">
               <div className="flex items-start justify-between">
-                <span className="grid h-12 w-12 place-items-center rounded-[14px] text-white accent-grad shadow-[0_14px_26px_-14px_rgba(23,17,15,0.55)]">
-                  <c.icon className="h-[22px] w-[22px]" strokeWidth={2.1} />
+                <span className="display text-[96px] leading-none text-ink/[0.11]">{c.n}</span>
+                <span className="grid h-[58px] w-[58px] place-items-center rounded-[16px] text-white accent-grad shadow-[0_16px_30px_-16px_rgba(23,17,15,0.6)]">
+                  <c.icon className="h-7 w-7" strokeWidth={2.1} />
                 </span>
-                <span className="display text-[40px] leading-none text-ink/[0.09]">{c.n}</span>
               </div>
 
-              <h3 className="display mt-7 text-[27px] leading-tight text-ink">{c.title}</h3>
-              <div className="accent-grad mt-3 h-[2px] w-10 rounded-full opacity-70" />
+              <h3 className="ts-title mt-6 text-ink">{c.title}</h3>
+              <div className="accent-grad mt-3 h-[3px] w-14 rounded-full opacity-80" />
 
-              <p className="mt-4 text-[14px] leading-[1.55] font-medium text-ink/60">{c.text}</p>
+              <p className="ts-body mt-4 text-ink/65">{c.text}</p>
 
-              <div className="mt-auto flex items-center justify-between border-t border-ink/[0.07] pt-4">
-                <span className="kicker text-[9px] text-ink/35">{c.tag}</span>
-                <span className="h-1.5 w-1.5 rounded-full accent-bg opacity-60" />
+              <div className="mt-6 flex items-center justify-between border-t border-ink/[0.08] pt-4">
+                <span className="ts-kicker text-ink/40">{c.tag}</span>
+                <span className="h-2 w-2 rounded-full accent-bg opacity-70" />
               </div>
             </div>
 
             <motion.div
-              className="pointer-events-none absolute -right-10 -bottom-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-40 accent-bg"
+              className="pointer-events-none absolute -right-10 -bottom-10 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-40 accent-bg"
               aria-hidden="true"
             />
           </MorphCard>

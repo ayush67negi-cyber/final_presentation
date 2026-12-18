@@ -130,36 +130,6 @@ export const filmShots: FilmShot[] = [
     note: 'Der Ehemann verfügt über das Geld – ohne Konto bleibt Aenne wirtschaftlich unmündig.',
     file: 'bild-2.jpg',
   },
-  {
-    id: 3,
-    label: 'Bild 3',
-    part: 'Part 1',
-    timecode: '01:25:17',
-    title: 'Die Schulden des Verlags',
-    quote: '„Das sind 200.000 Mark.“',
-    note: 'Der geerbte Verlag ist hoch verschuldet – die Übernahme ist ein riskanter Neuanfang.',
-    file: 'bild-3.jpg',
-  },
-  {
-    id: 4,
-    label: 'Bild 4',
-    part: 'Part 1',
-    timecode: '00:48:36',
-    title: 'Spott von Familie & Gesellschaft',
-    quote: '„So ein Blödsinn! Nur wegen dem Betrug muss man nicht gleich arbeiten gehen.“',
-    note: 'Berufstätigkeit einer Ehefrau gilt als unschicklich – Aenne arbeitet trotzdem.',
-    file: 'bild-4.jpg',
-  },
-  {
-    id: 5,
-    label: 'Bild 5',
-    part: 'Part 1',
-    timecode: '01:26:15',
-    title: 'Aenne übernimmt den Verlag trotz Schulden',
-    quote: 'Trotz Schulden übernimmt Aenne die Verantwortung für den Verlag.',
-    note: 'Der Moment, in dem aus einer Schneiderin eine Unternehmerin wird.',
-    file: 'bild-5.jpg',
-  },
 ];
 
 export const groupMembers = [
