@@ -98,13 +98,21 @@ export default function App() {
       }
 
       if (lightbox) {
+        const step = (dir: number) =>
+          setLightbox((s) => {
+            if (!s) return s;
+            const at = filmShots.findIndex((f) => f.id === s.id);
+            const nextAt = (at + dir + filmShots.length) % filmShots.length;
+            return { ...s, id: filmShots[nextAt].id };
+          });
+
         if (e.key === 'ArrowRight' || e.key === ' ') {
           e.preventDefault();
-          setLightbox((s) => (s ? { ...s, id: s.id >= 5 ? 1 : s.id + 1 } : s));
+          step(1);
         }
         if (e.key === 'ArrowLeft') {
           e.preventDefault();
-          setLightbox((s) => (s ? { ...s, id: s.id <= 1 ? 5 : s.id - 1 } : s));
+          step(-1);
         }
         return;
       }
