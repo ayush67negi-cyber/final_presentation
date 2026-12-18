@@ -142,16 +142,23 @@ export default function App() {
   /* ——— chrome auto-hide while presenting in fullscreen ——— */
   useEffect(() => {
     let timer = window.setTimeout(() => setChromeVisible(false), 4200);
-    const wake = () => {
-      setChromeVisible(true);
+    const schedule = () => {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => setChromeVisible(false), 4200);
     };
-    window.addEventListener('mousemove', wake);
+    const wake = () => {
+      setChromeVisible(true);
+      schedule();
+    };
+    // reveal only when the pointer approaches the bottom edge (or on any key)
+    const onMove = (e: MouseEvent) => {
+      if (e.clientY > window.innerHeight - 170) wake();
+    };
+    window.addEventListener('mousemove', onMove);
     window.addEventListener('keydown', wake);
     return () => {
       window.clearTimeout(timer);
-      window.removeEventListener('mousemove', wake);
+      window.removeEventListener('mousemove', onMove);
       window.removeEventListener('keydown', wake);
     };
   }, []);

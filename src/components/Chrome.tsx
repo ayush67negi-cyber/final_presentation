@@ -59,8 +59,19 @@ export default function Chrome({
   const progress = ((index + 1) / total) * 100;
 
   return (
-    <AnimatePresence>
-      {visible && (
+    <>
+      {/* morphing progress bar — always visible */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[85] h-[3px] bg-black/10">
+        <motion.div
+          className="h-full origin-left"
+          style={{ background: `linear-gradient(90deg, ${theme.accent}, ${theme.accent2}, #FFB703)` }}
+          animate={{ width: `${progress}%` }}
+          transition={{ type: 'spring', stiffness: 140, damping: 24 }}
+        />
+      </div>
+
+      <AnimatePresence>
+        {visible && (
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -116,18 +127,9 @@ export default function Chrome({
               </button>
             </div>
           </div>
-
-          {/* morphing progress bar */}
-          <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/[0.06]">
-            <motion.div
-              className="h-full origin-left"
-              style={{ background: `linear-gradient(90deg, ${theme.accent}, ${theme.accent2}, #FFB703)` }}
-              animate={{ width: `${progress}%` }}
-              transition={{ type: 'spring', stiffness: 140, damping: 24 }}
-            />
-          </div>
         </motion.div>
-      )}
-    </AnimatePresence>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

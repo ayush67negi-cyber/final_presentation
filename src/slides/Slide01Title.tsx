@@ -166,7 +166,7 @@ export default function Slide01Title() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.55 }}
-        className="absolute bottom-[42px] left-[80px] right-[80px]"
+        className="absolute bottom-[74px] left-[80px] right-[80px]"
       >
         <div className="hairline mb-4" />
         <div className="flex items-center justify-between gap-6">
