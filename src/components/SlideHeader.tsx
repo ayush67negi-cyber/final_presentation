@@ -50,7 +50,7 @@ export default function SlideHeader({ meta, index, total, size = 'md' }: Props) 
 
       <div className="mt-[13px] flex items-center gap-4">
         <motion.div
-          layoutId="header-bar"
+          layoutId="header-accent-bar"
           transition={{ type: 'spring', stiffness: 200, damping: 26 }}
           className="accent-grad h-[4px] w-[190px] rounded-full"
         />

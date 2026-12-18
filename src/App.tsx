@@ -1,9 +1,9 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { useCallback, useEffect, useState } from 'react';
 import AdminPanel from './components/AdminPanel';
 import Chrome from './components/Chrome';
 import FilmLightbox from './components/FilmLightbox';
-import MeshBackground from './components/MeshBackground';
+import MorphingBackground from './components/MorphingBackground';
 import Overview from './components/Overview';
 import { filmShots, slides } from './data/content';
 import { shotUrl, useShotOverrides } from './lib/screenshots';
@@ -24,8 +24,31 @@ const TOTAL = slides.length;
 
 type LightboxState = { id: number; layoutId: string };
 
+/** keynote-style directional morph — custom = +1 (forward) / -1 (back) */
+const slideVariants = {
+  enter: (d: number) => ({
+    opacity: 0,
+    scale: 0.97,
+    x: d >= 0 ? 46 : -46,
+    transition: { type: 'spring' as const, stiffness: 180, damping: 24, opacity: { duration: 0.28 } },
+  }),
+  center: {
+    opacity: 1,
+    scale: 1,
+    x: 0,
+    transition: { type: 'spring' as const, stiffness: 180, damping: 24, opacity: { duration: 0.3 } },
+  },
+  exit: (d: number) => ({
+    opacity: 0,
+    scale: 0.985,
+    x: d >= 0 ? -30 : 30,
+    transition: { duration: 0.2, ease: [0.4, 0, 1, 1] as const },
+  }),
+};
+
 export default function App() {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
   const [overview, setOverview] = useState(false);
   const [admin, setAdmin] = useState(false);
@@ -61,18 +84,25 @@ export default function App() {
     return () => document.removeEventListener('fullscreenchange', onChange);
   }, []);
 
-  const goTo = useCallback((i: number) => {
-    setIndex(Math.max(0, Math.min(TOTAL - 1, i)));
-    setOverview(false);
-  }, []);
+  const goTo = useCallback(
+    (i: number) => {
+      const target = Math.max(0, Math.min(TOTAL - 1, i));
+      setDirection(target >= index ? 1 : -1);
+      setIndex(target);
+      setOverview(false);
+    },
+    [index],
+  );
 
   const next = useCallback(() => {
     setLightbox(null);
+    setDirection(1);
     setIndex((i) => Math.min(TOTAL - 1, i + 1));
   }, []);
 
   const prev = useCallback(() => {
     setLightbox(null);
+    setDirection(-1);
     setIndex((i) => Math.max(0, i - 1));
   }, []);
 
@@ -227,32 +257,36 @@ export default function App() {
         }}
       >
         <div className="stage">
-          <MeshBackground theme={slides[index].theme} />
+          <LayoutGroup>
+            {/* persistent — never unmounts, only morphs with the active slide */}
+            <MorphingBackground index={index} />
 
-          <AnimatePresence initial={false}>
-            <motion.div
-              key={slides[index].id}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.24, ease: 'easeOut' } }}
-              transition={{ duration: 0.46, ease: [0.4, 0, 0.2, 1] }}
-              className="absolute inset-0"
-            >
-              {renderSlide(index)}
-            </motion.div>
-          </AnimatePresence>
+            <AnimatePresence initial={false} mode="wait" custom={direction}>
+              <motion.div
+                key={slides[index].id}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="absolute inset-0 will-change-transform"
+              >
+                {renderSlide(index)}
+              </motion.div>
+            </AnimatePresence>
 
-          <AnimatePresence>
-            {lightbox && (
-              <FilmLightbox
-                key={lightbox.layoutId}
-                id={lightbox.id}
-                layoutId={lightbox.layoutId}
-                onClose={() => setLightbox(null)}
-                onNavigate={(id) => setLightbox((s) => (s ? { ...s, id } : s))}
-              />
-            )}
-          </AnimatePresence>
+            <AnimatePresence>
+              {lightbox && (
+                <FilmLightbox
+                  key={lightbox.layoutId}
+                  id={lightbox.id}
+                  layoutId={lightbox.layoutId}
+                  onClose={() => setLightbox(null)}
+                  onNavigate={(id) => setLightbox((s) => (s ? { ...s, id } : s))}
+                />
+              )}
+            </AnimatePresence>
+          </LayoutGroup>
         </div>
       </div>
 
