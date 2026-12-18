@@ -22,7 +22,7 @@ export default function Overview({ current, onSelect, onClose }: Props) {
         <div className="mb-6 flex items-end justify-between">
           <div>
             <div className="kicker text-white/35">Folienübersicht</div>
-            <h2 className="display mt-2 text-[34px] text-white">Alle 11 Folien</h2>
+            <h2 className="display mt-2 text-[34px] text-white">Alle {slides.length} Folien</h2>
           </div>
           <button
             type="button"

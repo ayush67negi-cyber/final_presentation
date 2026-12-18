@@ -18,6 +18,7 @@ import Slide08Konsumkultur from './slides/Slide08Konsumkultur';
 import Slide09SoftPower from './slides/Slide09SoftPower';
 import Slide10Fazit from './slides/Slide10Fazit';
 import Slide11Literatur from './slides/Slide11Literatur';
+import Slide12Danke from './slides/Slide12Danke';
 
 const TOTAL = slides.length;
 
@@ -199,6 +200,8 @@ export default function App() {
         return <Slide10Fazit index={i} total={TOTAL} />;
       case 'literatur':
         return <Slide11Literatur index={i} total={TOTAL} />;
+      case 'danke':
+        return <Slide12Danke index={i} total={TOTAL} onRestart={() => goTo(0)} />;
       default:
         return null;
     }
