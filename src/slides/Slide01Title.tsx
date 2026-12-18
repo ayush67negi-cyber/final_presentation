@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { ArrowRight, GraduationCap, Scissors, UserRound } from 'lucide-react';
 import { groupMembers, slides } from '../data/content';
 import { themeVars } from '../lib/theme';
@@ -6,6 +7,8 @@ import { themeVars } from '../lib/theme';
 const meta = slides[0];
 
 function PosterCard() {
+  const [coverFailed, setCoverFailed] = useState(false);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 26, rotate: -5 }}
@@ -13,67 +16,63 @@ function PosterCard() {
       transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className="relative h-[596px] w-[442px] shrink-0"
     >
-      <div className="absolute inset-0 rounded-[30px] bg-gradient-to-br from-[#B3123C] via-[#E11D48] to-[#FF8A3D] shadow-[0_50px_100px_-40px_rgba(225,29,72,0.7)]" />
-      <div className="absolute inset-[10px] overflow-hidden rounded-[24px] ring-1 ring-white/25">
-        <svg viewBox="0 0 422 576" className="absolute inset-0 h-full w-full" aria-hidden="true">
+      {/* the real Burda Moden 2/1958 cover — bundled in /public so it also works offline */}
+      <div className="absolute inset-0 overflow-hidden rounded-[30px] bg-[#17110F] shadow-[0_50px_100px_-40px_rgba(225,29,72,0.7)] ring-1 ring-white/25">
+        <motion.img
+          src="/burda-cover.jpg"
+          alt="Titelblatt von „Burda Moden“ 2/1958: lächelnde Frau im orangefarbenen Kleid mit einem Strauß gelber Blumen"
+          className="h-full w-full rounded-[inherit] object-cover object-top"
+          initial={{ opacity: 0, scale: 1.03 }}
+          animate={{ opacity: coverFailed ? 0 : 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          onError={() => setCoverFailed(true)}
+          draggable={false}
+          loading="eager"
+          decoding="async"
+        />
+
+        {/* only shown if the file is ever missing — keeps the card from going blank */}
+        {coverFailed && (
+          <div className="absolute inset-0 bg-gradient-to-br from-[#B3123C] via-[#E11D48] to-[#FF8A3D]" />
+        )}
+
+        {/* soft bottom scrim so the stamp + pill stay crisp on the photo */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/35 via-black/5 to-transparent" />
+      </div>
+
+      {/* rotating stamp — sits on top of the cover */}
+      <div className="absolute bottom-[42px] right-[42px] z-20 h-[124px] w-[124px]">
+        <div
+          className="absolute inset-[-16px] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 50%, rgba(23,17,15,0.46) 0%, rgba(23,17,15,0.32) 46%, rgba(23,17,15,0) 72%)',
+          }}
+        />
+        <svg
+          viewBox="0 0 120 120"
+          className="spin-slow absolute inset-0 h-full w-full"
+          style={{ filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.55))' }}
+          aria-hidden="true"
+        >
           <defs>
-            <pattern id="p1" width="28" height="28" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1.2" fill="rgba(255,255,255,0.34)" />
-            </pattern>
+            <path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
           </defs>
-          <rect width="422" height="576" fill="url(#p1)" opacity="0.55" />
-          <circle cx="336" cy="132" r="158" fill="none" stroke="rgba(255,255,255,0.28)" strokeWidth="1.4" />
-          <circle cx="336" cy="132" r="118" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="1.4" strokeDasharray="4 7" />
-          <circle cx="336" cy="132" r="78" fill="rgba(255,255,255,0.08)" />
-          <path d="M-40 404 C 92 344, 254 494, 476 404" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1.6" />
-          <path d="M-40 436 C 92 376, 254 526, 476 436" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="1.6" />
+          <text fill="rgba(255,255,255,0.95)" fontSize="9.6" letterSpacing="2.6" fontWeight="700">
+            <textPath href="#circ" startOffset="0">
+              MEHR ALS MODE · WIRTSCHAFTSWUNDER · 2018 ·
+            </textPath>
+          </text>
         </svg>
-
-        <div className="relative flex h-full flex-col justify-between p-8 text-white">
-          <div className="flex items-start justify-between">
-            <div>
-              <div className="ts-kicker text-white/75">Heft 1</div>
-              <div className="mt-3 font-serif text-[54px] leading-[0.88] font-semibold tracking-tight">
-                Burda
-                <br />
-                <span className="italic">Moden</span>
-              </div>
-            </div>
-            <div className="ts-year !text-[62px] font-semibold text-white">1950</div>
-          </div>
-
-          <div className="flex items-end justify-between">
-            <div className="space-y-2">
-              <div className="h-[3px] w-24 bg-white/70" />
-              <div className="ts-kicker text-white/85">
-                Schnittmuster
-                <br />
-                für alle Frauen
-              </div>
-            </div>
-
-            <div className="relative h-[124px] w-[124px]">
-              <svg viewBox="0 0 120 120" className="spin-slow absolute inset-0 h-full w-full">
-                <defs>
-                  <path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
-                </defs>
-                <text fill="rgba(255,255,255,0.92)" fontSize="9.6" letterSpacing="2.6" fontWeight="700">
-                  <textPath href="#circ" startOffset="0">
-                    MEHR ALS MODE · WIRTSCHAFTSWUNDER · 2018 ·
-                  </textPath>
-                </text>
-              </svg>
-              <div className="absolute inset-0 grid place-items-center">
-                <div className="grid h-[72px] w-[72px] place-items-center rounded-full bg-white/15 ring-1 ring-white/40 backdrop-blur-sm">
-                  <Scissors className="h-7 w-7 text-white" strokeWidth={2} />
-                </div>
-              </div>
-            </div>
+        <div className="absolute inset-0 grid place-items-center">
+          <div className="grid h-[72px] w-[72px] place-items-center rounded-full bg-white/25 ring-1 ring-white/50 shadow-[0_10px_22px_-12px_rgba(0,0,0,0.7)] backdrop-blur-sm">
+            <Scissors className="h-7 w-7 text-white drop-shadow" strokeWidth={2} />
           </div>
         </div>
       </div>
 
-      <div className="absolute -bottom-5 -left-7 rotate-[-6deg] rounded-full bg-[#17110F] px-6 py-3 text-[13px] font-extrabold tracking-[0.2em] text-[#FFD79A] shadow-xl">
+      {/* black pill badge — above the cover */}
+      <div className="absolute -bottom-5 -left-7 z-20 rotate-[-6deg] rounded-full bg-[#17110F] px-6 py-3 text-[13px] font-extrabold tracking-[0.2em] text-[#FFD79A] shadow-xl">
         GRUPPENFORSCHUNG · I
       </div>
     </motion.div>
