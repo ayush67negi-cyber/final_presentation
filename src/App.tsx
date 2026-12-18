@@ -5,7 +5,8 @@ import Chrome from './components/Chrome';
 import FilmLightbox from './components/FilmLightbox';
 import MeshBackground from './components/MeshBackground';
 import Overview from './components/Overview';
-import { slides } from './data/content';
+import { filmShots, slides } from './data/content';
+import { shotUrl, useShotOverrides } from './lib/screenshots';
 import Slide01Title from './slides/Slide01Title';
 import Slide02Einleitung from './slides/Slide02Einleitung';
 import Slide03Forschungsstand from './slides/Slide03Forschungsstand';
@@ -30,6 +31,15 @@ export default function App() {
   const [scale, setScale] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [chromeVisible, setChromeVisible] = useState(true);
+  const shotOverrides = useShotOverrides();
+
+  /* preload all five film screenshots so the strip never flashes */
+  useEffect(() => {
+    filmShots.forEach((s) => {
+      const img = new Image();
+      img.src = shotUrl(s.id, s.file, shotOverrides);
+    });
+  }, [shotOverrides]);
 
   /* ——— 16:9 stage scaling ——— */
   useEffect(() => {
