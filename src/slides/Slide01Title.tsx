@@ -115,7 +115,7 @@ export default function Slide01Title() {
           </motion.h1>
 
           <motion.div
-            layoutId="header-bar"
+            layoutId="header-accent-bar"
             className="accent-grad mt-[18px] h-[5px] w-[250px] rounded-full"
             transition={{ type: 'spring', stiffness: 200, damping: 26 }}
           />

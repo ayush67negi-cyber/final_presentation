@@ -29,46 +29,6 @@ const confetti = [
 export default function Slide12Danke({ index, total, onRestart }: Props) {
   return (
     <div className="absolute inset-0 overflow-hidden px-[64px] pb-[58px] pt-[30px]" style={themeVars('crimson')}>
-      {/* ——— breathing pastel orbs ——— */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <motion.div
-          className="absolute rounded-full blur-[100px]"
-          style={{
-            width: 620,
-            height: 620,
-            top: -220,
-            left: -160,
-            background: 'radial-gradient(circle at 40% 40%, #FF3366, #E11D48 60%, transparent 72%)',
-          }}
-          animate={{ scale: [1, 1.1, 1], opacity: [0.34, 0.46, 0.34], x: [0, 30, 0], y: [0, 22, 0] }}
-          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.div
-          className="absolute rounded-full blur-[110px]"
-          style={{
-            width: 680,
-            height: 680,
-            bottom: -300,
-            right: -200,
-            background: 'radial-gradient(circle at 50% 50%, #FBBF24, #F59E0B 55%, transparent 72%)',
-          }}
-          animate={{ scale: [1.06, 1, 1.06], opacity: [0.3, 0.42, 0.3], x: [0, -36, 0], y: [0, -20, 0] }}
-          transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.div
-          className="absolute rounded-full blur-[110px]"
-          style={{
-            width: 520,
-            height: 520,
-            top: 250,
-            left: 520,
-            background: 'radial-gradient(circle at 50% 50%, #2DD4BF, #0D9488 60%, transparent 74%)',
-          }}
-          animate={{ scale: [1, 1.14, 1], opacity: [0.16, 0.26, 0.16], x: [0, 40, 0] }}
-          transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-        />
-      </div>
-
       {/* ——— couture Schnittmuster thread ——— */}
       <svg
         viewBox="0 0 1600 900"

@@ -68,7 +68,7 @@ In der vergrößerten Filmszene wechseln `←` / `→` zwischen den fünf Screen
 src/
   App.tsx              16:9-Bühne, Navigation, Tastatur, Lightbox-State
   data/content.ts      Folien-Metadaten, Filmszenen, Literatur (Texte hier anpassen!)
-  components/          Bühnenrahmen, Morph-Karten, Filmszenen, Statistik, Chrome, Admin-Panel
+  components/          Morphing-Hintergrund, Bühnenrahmen, Morph-Karten, Filmszenen, Chrome, Admin-Panel
   slides/              Slide01 … Slide11
   lib/                 Supabase-Client, Screenshot-Auflösung, Theme-Variablen
 public/screenshots/    bild-1.jpg … bild-5.jpg
