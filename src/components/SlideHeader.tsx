@@ -5,13 +5,19 @@ type Props = {
   meta: SlideMeta;
   index: number;
   total: number;
-  /** smaller title for dense slides */
-  size?: 'lg' | 'md';
+  /** title size: lg for short headlines, sm for long two/three-line ones */
+  size?: 'lg' | 'md' | 'sm';
 };
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-export default function SlideHeader({ meta, index, total, size = 'lg' }: Props) {
+const titleClass = {
+  lg: 'ts-h1',
+  md: 'ts-h1-md',
+  sm: 'ts-h1-sm',
+} as const;
+
+export default function SlideHeader({ meta, index, total, size = 'md' }: Props) {
   return (
     <header className="relative shrink-0">
       <div className="flex items-start justify-between gap-10">
@@ -19,38 +25,34 @@ export default function SlideHeader({ meta, index, total, size = 'lg' }: Props) 
           <motion.div
             layoutId="section-badge"
             transition={{ type: 'spring', stiffness: 210, damping: 26 }}
-            className="accent-grad grid h-[62px] w-[62px] shrink-0 place-items-center rounded-[19px] text-white shadow-[0_18px_34px_-18px_rgba(23,17,15,0.6)]"
+            className="accent-grad grid h-[72px] w-[72px] shrink-0 place-items-center rounded-[22px] text-white shadow-[0_20px_38px_-20px_rgba(23,17,15,0.65)]"
           >
-            <span className="display tnum text-[24px] leading-none">{meta.section}</span>
+            <span className="tnum text-[27px] leading-none font-semibold" style={{ fontFamily: 'var(--font-serif)' }}>
+              {meta.section}
+            </span>
           </motion.div>
 
-          <div className="min-w-0 pt-[2px]">
-            <div className="kicker accent-text">{meta.sectionLabel}</div>
-            <h2
-              className={`display mt-[10px] max-w-[1020px] text-ink ${
-                size === 'lg' ? 'text-[46px]' : 'text-[41px]'
-              }`}
-            >
-              {meta.title}
-            </h2>
+          <div className="min-w-0">
+            <div className="ts-kicker accent-text">{meta.sectionLabel}</div>
+            <h2 className={`${titleClass[size]} mt-[9px] max-w-[1000px] text-ink`}>{meta.title}</h2>
           </div>
         </div>
 
         <div className="shrink-0 pt-1 text-right">
-          <div className="kicker text-ink/30">Abteilung der Germanistik</div>
-          <div className="mt-[6px] text-[12px] font-medium tracking-tight text-ink/40">Doon Universität, Dehradun</div>
-          <div className="mt-3 flex items-center justify-end gap-1">
-            <span className="tnum text-[15px] font-extrabold text-ink/75">{pad(index + 1)}</span>
-            <span className="tnum text-[12px] font-semibold text-ink/30">/ {pad(total)}</span>
+          <div className="ts-meta text-ink/45">Abteilung der Germanistik</div>
+          <div className="ts-meta mt-[3px] text-ink/35">Doon Universität, Dehradun</div>
+          <div className="mt-2.5 flex items-baseline justify-end gap-1.5">
+            <span className="tnum text-[22px] font-extrabold leading-none text-ink/80">{pad(index + 1)}</span>
+            <span className="tnum text-[15px] font-bold text-ink/30">/ {pad(total)}</span>
           </div>
         </div>
       </div>
 
-      <div className="mt-[18px] flex items-center gap-4">
+      <div className="mt-[13px] flex items-center gap-4">
         <motion.div
           layoutId="header-bar"
           transition={{ type: 'spring', stiffness: 200, damping: 26 }}
-          className="accent-grad h-[3px] w-[168px] rounded-full"
+          className="accent-grad h-[4px] w-[190px] rounded-full"
         />
         <div className="hairline flex-1" />
       </div>

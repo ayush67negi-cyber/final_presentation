@@ -34,31 +34,31 @@ const pillars: { n: string; kicker: string; title: string; text: string; icon: L
 export default function Slide10Fazit({ index, total }: { index: number; total: number }) {
   return (
     <SlideFrame meta={meta} index={index} total={total} size="md">
-      <div className="grid h-[374px] grid-cols-3 gap-5">
+      <div className="grid h-[370px] grid-cols-3 gap-5">
         {pillars.map((p, i) => (
           <MorphCard key={p.n} slot={`card-slot-${i + 1}`} className="group overflow-hidden" delay={0.06 + i * 0.07}>
-            <div className="flex h-full flex-col p-6">
+            <div className="flex h-full flex-col justify-center p-6">
               <div className="flex items-start justify-between">
-                <span className="kicker accent-text text-[9px]">{p.kicker}</span>
-                <span className="display text-[38px] leading-none text-ink/[0.08]">{p.n}</span>
+                <span className="ts-kicker accent-text">{p.kicker}</span>
+                <span className="display text-[44px] leading-none text-ink/[0.08]">{p.n}</span>
               </div>
 
-              <div className="mt-5 flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-[13px] accent-grad text-white shadow-[0_14px_26px_-14px_rgba(23,17,15,0.6)]">
+              <div className="mt-5 flex items-center gap-3.5">
+                <span className="accent-grad grid h-12 w-12 shrink-0 place-items-center rounded-[14px] text-white shadow-[0_14px_26px_-14px_rgba(23,17,15,0.6)]">
                   <p.icon className="h-5 w-5" strokeWidth={2.2} />
                 </span>
-                <h3 className="display text-[23px] leading-[1.1] text-ink">{p.title}</h3>
+                <h3 className="ts-title-sm text-ink">{p.title}</h3>
               </div>
 
-              <p className="mt-4 text-[13px] leading-[1.55] font-medium text-ink/60">{p.text}</p>
+              <p className="ts-body-sm mt-3.5 text-ink/65">{p.text}</p>
 
-              <div className="mt-auto flex gap-1.5 pt-3">
+              <div className="mt-4 flex gap-1.5">
                 {[0, 1, 2].map((d) => (
                   <motion.span
                     key={d}
-                    className="h-1 rounded-full accent-bg"
-                    initial={{ width: 4, opacity: 0.25 }}
-                    animate={{ width: d === 2 ? 20 : 4, opacity: d === 2 ? 1 : 0.25 }}
+                    className="h-1.5 rounded-full accent-bg"
+                    initial={{ width: 5, opacity: 0.25 }}
+                    animate={{ width: d === 2 ? 24 : 5, opacity: d === 2 ? 1 : 0.25 }}
                     transition={{ delay: 0.5 + i * 0.1 + d * 0.05 }}
                   />
                 ))}
@@ -81,19 +81,19 @@ export default function Slide10Fazit({ index, total }: { index: number; total: n
           }}
         />
         <div className="relative flex h-full items-center justify-between gap-8">
-          <div className="flex items-start gap-4">
-            <Quote className="mt-1 h-7 w-7 shrink-0 text-white/25" strokeWidth={2.2} />
+          <div className="flex items-start gap-5">
+            <Quote className="mt-1 h-8 w-8 shrink-0 text-white/25" strokeWidth={2.2} />
             <div>
-              <div className="kicker text-[9px] text-white/45">Schlussgedanke</div>
-              <p className="serif mt-2 max-w-[940px] text-[25px] leading-[1.3] italic text-white">
+              <div className="ts-kicker text-white/45">Schlussgedanke</div>
+              <p className="ts-quote mt-2.5 max-w-[980px] text-white">
                 „Aenne Burda verkörpert Mut und Unabhängigkeit — doch nicht alle Frauen waren so erfolgreich wie sie.“
               </p>
             </div>
           </div>
 
-          <div className="shrink-0 rounded-2xl border border-white/15 bg-white/[0.07] px-5 py-4 text-center backdrop-blur">
-            <div className="display text-[30px] leading-none text-[#FFD79A]">1</div>
-            <div className="mt-1.5 text-[9px] font-bold uppercase leading-tight tracking-[0.18em] text-white/55">
+          <div className="shrink-0 rounded-2xl border border-white/15 bg-white/[0.07] px-6 py-5 text-center backdrop-blur">
+            <div className="display text-[38px] leading-none text-[#FFD79A]">1</div>
+            <div className="mt-2 text-[11px] font-bold uppercase leading-tight tracking-[0.18em] text-white/55">
               Frau,
               <br />
               drei Ebenen

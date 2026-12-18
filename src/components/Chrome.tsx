@@ -77,10 +77,10 @@ export default function Chrome({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.3 }}
-          className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex items-end justify-between px-5 pb-5 pt-16"
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex items-end justify-between px-4 pb-3 pt-12"
         >
           {/* controls */}
-          <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/10 bg-[#17110F]/85 p-1.5 shadow-2xl backdrop-blur-xl">
+          <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/10 bg-[#17110F]/85 p-1 shadow-2xl backdrop-blur-xl">
             <IconButton label="Folienübersicht (G)" onClick={onToggleOverview}>
               <LayoutGrid className="h-4 w-4" strokeWidth={2.2} />
             </IconButton>
@@ -102,7 +102,7 @@ export default function Chrome({
             <div className="hidden max-w-[280px] truncate text-[10.5px] font-semibold text-white/45 md:block">
               {slides[index].sectionLabel}
             </div>
-            <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#17110F]/85 p-1.5 shadow-2xl backdrop-blur-xl">
+            <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#17110F]/85 p-1 shadow-2xl backdrop-blur-xl">
               <button
                 type="button"
                 onClick={onPrev}

@@ -252,3 +252,117 @@ button {
     animation: none;
   }
 }
+
+/* ————————————————————————————————————————————————
+   PROJECTOR TYPE SCALE
+   The stage is a fixed 1600 × 900 canvas that is scaled to the viewport,
+   so these px values map to ~1.2× on 1920×1080 and still read from the last row.
+   ———————————————————————————————————————————————— */
+.ts-display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 104px;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variation-settings: 'SOFT' 0, 'WONK' 1;
+  font-optical-sizing: auto;
+}
+.ts-h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 60px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.ts-h1-md {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+}
+.ts-h1-sm {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 45px;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+}
+.ts-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+.ts-title-sm {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.ts-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+.ts-quote-sm {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+}
+.ts-body {
+  font-size: 21px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.ts-body-sm {
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.ts-small {
+  font-size: 16.5px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.ts-kicker {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.ts-kicker-lg {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+.ts-year {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ts-meta {
+  font-size: 14.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.ts-pill {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
