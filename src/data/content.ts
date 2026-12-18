@@ -2,7 +2,7 @@ export type ThemeName = 'crimson' | 'gold' | 'teal' | 'cobalt' | 'plum';
 
 export const themes: Record<ThemeName, { accent: string; accent2: string; soft: string; glow: string }> = {
   crimson: { accent: '#E11D48', accent2: '#FF3366', soft: '#FFF1F4', glow: '#FFB3C6' },
-  gold: { accent: '#D97706', accent2: '#F59E0B', soft: '#FFF8EC', glow: '#FFD79A' },
+  gold: { accent: '#B45309', accent2: '#F59E0B', soft: '#FFF8EC', glow: '#FFD79A' },
   teal: { accent: '#0D9488', accent2: '#10B981', soft: '#EFFCF9', glow: '#A7F3D0' },
   cobalt: { accent: '#2563EB', accent2: '#4F46E5', soft: '#F1F5FF', glow: '#BFD3FF' },
   plum: { accent: '#9D174D', accent2: '#DB2777', soft: '#FFF0F6', glow: '#FBCFE8' },
