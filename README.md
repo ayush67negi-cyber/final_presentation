@@ -1,6 +1,6 @@
 # Mehr als Mode — Weibliches Unternehmertum im westdeutschen Wirtschaftswunder
 
-Präsentations-Website (11 Folien, 16:9) zur Filmanalyse von **Aenne Burda – Die Wirtschaftswunderfrau (2018)**.
+Präsentations-Website (12 Folien, 16:9) zur Filmanalyse von **Aenne Burda – Die Wirtschaftswunderfrau (2018)**.
 Abteilung der Germanistik · Doon Universität, Dehradun · Gruppenforschungsprojekt I · B.A. (Hons.) German, 5. Semester · Betreuer: Rahul Pandey.
 
 Gebaut mit **React + Vite + TypeScript**, **Tailwind CSS 4**, **Framer Motion** (Shared-Element-`layoutId`-Morphing),
