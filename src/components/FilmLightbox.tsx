@@ -48,7 +48,7 @@ export default function FilmLightbox({ id, layoutId, onClose, onNavigate }: Prop
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 10 }}
           transition={{ delay: 0.12, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="w-[1080px] rounded-[18px] bg-white/95 px-6 py-4 shadow-2xl"
+          className="w-[1080px] rounded-[18px] bg-surface/85 px-6 py-4 shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between gap-6">
@@ -61,7 +61,7 @@ export default function FilmLightbox({ id, layoutId, onClose, onNavigate }: Prop
                   <span className="kicker accent-text">
                     {shot.label} · {shot.part}
                   </span>
-                  <span className="flex items-center gap-1 rounded-full bg-ink/[0.06] px-2 py-[3px] text-[10px] font-bold text-ink/60 tnum">
+                  <span className="flex items-center gap-1 rounded-full bg-line/50 px-2 py-[3px] text-[10px] font-bold text-ink tnum">
                     <Clock3 className="h-3 w-3" strokeWidth={2.6} />
                     {shot.timecode}
                   </span>
@@ -75,7 +75,7 @@ export default function FilmLightbox({ id, layoutId, onClose, onNavigate }: Prop
                 type="button"
                 onClick={() => go(-1)}
                 aria-label="Vorheriges Bild"
-                className="grid h-10 w-10 place-items-center rounded-full border border-ink/10 bg-white text-ink/70 transition hover:border-ink/25 hover:text-ink"
+                className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-ink transition hover:border-line hover:text-ink"
               >
                 <ArrowLeft className="h-4 w-4" strokeWidth={2.4} />
               </button>
@@ -83,7 +83,7 @@ export default function FilmLightbox({ id, layoutId, onClose, onNavigate }: Prop
                 type="button"
                 onClick={() => go(1)}
                 aria-label="Nächstes Bild"
-                className="grid h-10 w-10 place-items-center rounded-full border border-ink/10 bg-white text-ink/70 transition hover:border-ink/25 hover:text-ink"
+                className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface text-ink transition hover:border-line hover:text-ink"
               >
                 <ArrowRight className="h-4 w-4" strokeWidth={2.4} />
               </button>
@@ -98,9 +98,9 @@ export default function FilmLightbox({ id, layoutId, onClose, onNavigate }: Prop
             </div>
           </div>
 
-          <div className="mt-3 flex items-start gap-6 border-t border-ink/[0.07] pt-3">
-            <p className="serif max-w-[660px] text-[15px] italic leading-snug text-ink/80">{shot.quote}</p>
-            <p className="max-w-[330px] text-[11.5px] leading-snug text-ink/50">{shot.note}</p>
+          <div className="mt-3 flex items-start gap-6 border-t border-line pt-3">
+            <p className="serif max-w-[660px] text-[15px] italic leading-snug text-ink">{shot.quote}</p>
+            <p className="max-w-[330px] text-[11.5px] leading-snug text-ink-2">{shot.note}</p>
           </div>
         </motion.div>
       </div>
@@ -116,7 +116,7 @@ export default function FilmLightbox({ id, layoutId, onClose, onNavigate }: Prop
             }}
             aria-label={`${s.label} anzeigen`}
             className={`h-1.5 rounded-full transition-all duration-300 ${
-              s.id === shot.id ? 'w-8 bg-white' : 'w-3 bg-white/35 hover:bg-white/60'
+              s.id === shot.id ? 'w-8 bg-surface' : 'w-3 bg-white/35 hover:bg-white/60'
             }`}
           />
         ))}

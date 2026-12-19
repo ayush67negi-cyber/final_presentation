@@ -34,15 +34,15 @@ export default function FilmCard({ shot, layoutPrefix, onOpen, className = '', c
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10 opacity-90" />
 
-        <span className="pill absolute left-3 top-3 px-2.5 py-1 text-[12px] font-extrabold tracking-[0.14em] text-ink/80">
+        <span className="pill absolute left-3 top-3 px-2.5 py-1 text-[13px] font-extrabold tracking-[0.14em] text-ink">
           {shot.label.toUpperCase()}
         </span>
 
-        <span className="absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[12px] font-bold tracking-wider text-white backdrop-blur-sm tnum">
+        <span className="absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[13px] font-bold tracking-wider text-white backdrop-blur-sm tnum">
           {shot.timecode}
         </span>
 
-        <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink opacity-0 shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:opacity-100">
+        <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-surface/85 text-ink opacity-0 shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:opacity-100">
           <Maximize2 className="h-4 w-4" strokeWidth={2.4} />
         </span>
       </div>
@@ -50,13 +50,13 @@ export default function FilmCard({ shot, layoutPrefix, onOpen, className = '', c
       {!compact && (
         <div className={large ? 'px-4 py-3' : 'px-3 py-2.5'}>
           <div
-            className={`font-extrabold leading-tight tracking-tight text-ink ${large ? 'text-[23px]' : 'text-[14px]'}`}
+            className={`font-extrabold leading-tight tracking-tight text-ink ${large ? 'text-[25px]' : 'text-[16px]'}`}
           >
             {shot.title}
           </div>
           <div
-            className={`serif mt-1 italic leading-snug text-ink/55 ${
-              large ? 'line-clamp-1 text-[18.5px]' : 'line-clamp-2 text-[12px]'
+            className={`serif mt-1 italic leading-snug text-ink-2 ${
+              large ? 'line-clamp-1 text-[20px]' : 'line-clamp-2 text-[14px]'
             }`}
           >
             {shot.quote}

@@ -67,11 +67,11 @@ export default function AdminPanel({ open, onClose }: Props) {
           >
             <div className="flex items-start justify-between">
               <div>
-                <div className="kicker text-[9px] text-ink/35">Screenshot-Verwaltung</div>
+                <div className="kicker text-[9px] text-ink-2">Screenshot-Verwaltung</div>
                 <h2 className="display mt-2 text-[28px] leading-tight text-ink">Die 5 Filmszenen</h2>
-                <p className="mt-2 text-[11.5px] leading-snug text-ink/50">
+                <p className="mt-2 text-[11.5px] leading-snug text-ink-2">
                   Ersetze die Bilder direkt hier — sie werden in Supabase Storage gespeichert und sofort angezeigt.
-                  Ohne Upload bleibt die lokale Version aus <code className="rounded bg-ink/[0.06] px-1">/public/screenshots/</code>{' '}
+                  Ohne Upload bleibt die lokale Version aus <code className="rounded bg-line/50 px-1">/public/screenshots/</code>{' '}
                   aktiv.
                 </p>
               </div>
@@ -79,14 +79,14 @@ export default function AdminPanel({ open, onClose }: Props) {
                 type="button"
                 onClick={onClose}
                 aria-label="Schließen"
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-ink/10 bg-white text-ink/60 transition hover:text-ink"
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink transition hover:text-ink"
               >
                 <X className="h-4 w-4" strokeWidth={2.6} />
               </button>
             </div>
 
             {/* bucket status */}
-            <div className="mt-5 rounded-2xl border border-ink/[0.08] bg-white p-4">
+            <div className="mt-5 rounded-2xl border border-line bg-surface p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <CloudUpload className="h-4 w-4 accent-text" strokeWidth={2.4} />
@@ -98,7 +98,7 @@ export default function AdminPanel({ open, onClose }: Props) {
                       ? 'bg-emerald-100 text-emerald-700'
                       : cloud === 'offline'
                         ? 'bg-amber-100 text-amber-700'
-                        : 'bg-ink/[0.06] text-ink/40'
+                        : 'bg-line/50 text-ink-2'
                   }`}
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-current" />
@@ -111,12 +111,12 @@ export default function AdminPanel({ open, onClose }: Props) {
                         : 'unbekannt'}
                 </span>
               </div>
-              <div className="mt-2 space-y-1 text-[10px] font-medium text-ink/45">
+              <div className="mt-2 space-y-1 text-[10px] font-medium text-ink-2">
                 <div>
-                  Bucket: <span className="font-bold text-ink/65">{BUCKET}</span> · öffentlich lesbar
+                  Bucket: <span className="font-bold text-ink">{BUCKET}</span> · öffentlich lesbar
                 </div>
                 <div className="truncate">
-                  Projekt: <span className="font-mono text-[9.5px] text-ink/55">{SUPABASE_URL}</span>
+                  Projekt: <span className="font-mono text-[9.5px] text-ink-2">{SUPABASE_URL}</span>
                 </div>
                 <div>
                   {remoteCount} von 5 Bildern aus der Cloud · {5 - remoteCount} lokal
@@ -152,7 +152,7 @@ export default function AdminPanel({ open, onClose }: Props) {
                 return (
                   <div
                     key={shot.id}
-                    className="flex items-center gap-3 rounded-2xl border border-ink/[0.08] bg-white p-2.5"
+                    className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-2.5"
                   >
                     <div className="h-[54px] w-[96px] shrink-0 overflow-hidden rounded-lg bg-ink/5">
                       <FilmImage
@@ -167,18 +167,18 @@ export default function AdminPanel({ open, onClose }: Props) {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
                         <span className="text-[11px] font-extrabold text-ink">{shot.label}</span>
-                        <span className="text-[9px] font-semibold text-ink/35 tnum">
+                        <span className="text-[9px] font-semibold text-ink-2 tnum">
                           {shot.part} · {shot.timecode}
                         </span>
                       </div>
-                      <div className="truncate text-[9.5px] font-medium text-ink/45">{shot.title}</div>
+                      <div className="truncate text-[9.5px] font-medium text-ink-2">{shot.title}</div>
                       <div className="mt-1 flex items-center gap-1 text-[8.5px] font-bold uppercase tracking-wide">
                         {remote ? (
                           <span className="flex items-center gap-1 text-emerald-600">
                             <CloudUpload className="h-2.5 w-2.5" strokeWidth={3} /> Supabase
                           </span>
                         ) : (
-                          <span className="flex items-center gap-1 text-ink/35">
+                          <span className="flex items-center gap-1 text-ink-2">
                             <HardDrive className="h-2.5 w-2.5" strokeWidth={3} /> lokal
                           </span>
                         )}
@@ -203,7 +203,7 @@ export default function AdminPanel({ open, onClose }: Props) {
                           type="button"
                           onClick={() => resetShot(shot.id)}
                           title="Auf lokale Datei zurücksetzen"
-                          className="grid h-7 w-7 place-items-center rounded-full border border-ink/10 text-ink/40 transition hover:text-ink"
+                          className="grid h-7 w-7 place-items-center rounded-full border border-line text-ink-2 transition hover:text-ink"
                         >
                           <RotateCcw className="h-3 w-3" strokeWidth={2.6} />
                         </button>
@@ -226,19 +226,19 @@ export default function AdminPanel({ open, onClose }: Props) {
               })}
             </div>
 
-            <div className="mt-5 flex items-center justify-between border-t border-ink/[0.08] pt-4">
+            <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
               <button
                 type="button"
                 onClick={() => {
                   resetShot();
                   setMsg({ type: 'ok', text: 'Alle Bilder werden wieder lokal geladen.' });
                 }}
-                className="flex items-center gap-1.5 text-[10px] font-bold text-ink/45 transition hover:text-ink"
+                className="flex items-center gap-1.5 text-[10px] font-bold text-ink-2 transition hover:text-ink"
               >
                 <RotateCcw className="h-3 w-3" strokeWidth={2.6} />
                 Alle auf lokal zurücksetzen
               </button>
-              <span className="text-[9px] font-medium text-ink/30">Max. 10 MB pro Bild</span>
+              <span className="text-[9px] font-medium text-ink-2">Max. 10 MB pro Bild</span>
             </div>
           </motion.aside>
         </motion.div>

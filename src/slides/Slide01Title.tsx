@@ -87,9 +87,9 @@ export default function Slide01Title() {
           <span className="accent-grad grid h-10 w-10 place-items-center rounded-[12px] text-white shadow-md">
             <GraduationCap className="h-5 w-5" strokeWidth={2.4} />
           </span>
-          <span className="ts-kicker text-ink/60">Abteilung der Germanistik · Doon Universität, Dehradun</span>
+          <span className="ts-kicker text-ink">Abteilung der Germanistik · Doon Universität, Dehradun</span>
         </div>
-        <span className="ts-kicker text-ink/30">Wintersemester 2025 / 26</span>
+        <span className="ts-kicker text-ink-2">Wintersemester 2025 / 26</span>
       </div>
 
       <div className="mt-7 flex items-start justify-between gap-14">
@@ -123,7 +123,7 @@ export default function Slide01Title() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.18 }}
-            className="serif mt-[18px] max-w-[880px] text-[39px] leading-[1.16] font-semibold tracking-[-0.02em] text-ink/85"
+            className="serif mt-[18px] max-w-[900px] text-[42px] leading-[1.15] font-semibold tracking-[-0.02em] text-ink"
           >
             Weibliches Unternehmertum im westdeutschen Wirtschaftswunder
           </motion.p>
@@ -132,10 +132,10 @@ export default function Slide01Title() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="ts-body mt-3 italic text-ink/55"
+            className="ts-body mt-3 italic text-ink-2"
           >
             Eine Analyse von{' '}
-            <span className="font-bold not-italic text-ink/85">Aenne Burda – Die Wirtschaftswunderfrau</span> (2018)
+            <span className="font-bold not-italic text-ink">Aenne Burda – Die Wirtschaftswunderfrau</span> (2018)
           </motion.p>
 
           <motion.div
@@ -144,10 +144,10 @@ export default function Slide01Title() {
             transition={{ duration: 0.6, delay: 0.42 }}
             className="mt-6 flex flex-wrap items-center gap-3"
           >
-            <span className="pill ts-pill px-4 py-2.5 text-ink/80">
-              Gruppenforschungsprojekt – I <span className="mx-1 text-ink/25">|</span> B.A. (Hons.) German, 5. Semester
+            <span className="pill ts-pill px-4 py-2.5 text-ink">
+              Gruppenforschungsprojekt – I <span className="mx-1 text-ink-2">|</span> B.A. (Hons.) German, 5. Semester
             </span>
-            <span className="pill ts-pill px-4 py-2.5 text-ink/80">
+            <span className="pill ts-pill px-4 py-2.5 text-ink">
               <UserRound className="h-4 w-4 accent-text" strokeWidth={2.6} />
               Betreuer: Rahul Pandey
             </span>
@@ -168,12 +168,12 @@ export default function Slide01Title() {
         <div className="hairline mb-4" />
         <div className="flex items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <span className="ts-kicker shrink-0 text-ink/40">Gruppenmitglieder</span>
+            <span className="ts-kicker shrink-0 text-ink-2">Gruppenmitglieder</span>
             <div className="flex flex-wrap items-center gap-2.5">
               {groupMembers.map((name, i) => (
                 <span
                   key={name}
-                  className="flex items-center gap-2 rounded-full border border-ink/10 bg-white/85 px-3.5 py-2 text-[16px] font-semibold text-ink/80 shadow-sm backdrop-blur"
+                  className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-[17px] font-bold text-ink shadow-sm"
                 >
                   <span className="tnum text-[13px] font-extrabold accent-text">{i + 1}.</span>
                   {name}
@@ -181,10 +181,10 @@ export default function Slide01Title() {
               ))}
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-2 text-[14px] font-semibold text-ink/40">
+          <div className="flex shrink-0 items-center gap-2 text-[16px] font-semibold text-ink-2">
             Präsentation starten
             <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
-            <kbd className="rounded-md border border-ink/15 bg-white px-2 py-1 text-[12px] font-bold text-ink/60">→</kbd>
+            <kbd className="rounded-md border border-line bg-surface px-2 py-1 text-[12px] font-bold text-ink">→</kbd>
           </div>
         </div>
       </motion.div>

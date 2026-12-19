@@ -21,7 +21,7 @@ export default function Overview({ current, onSelect, onClose }: Props) {
       <div className="mx-auto max-w-[1240px]" onClick={(e) => e.stopPropagation()}>
         <div className="mb-6 flex items-end justify-between">
           <div>
-            <div className="kicker text-white/35">Folienübersicht</div>
+            <div className="kicker text-white">Folienübersicht</div>
             <h2 className="display mt-2 text-[34px] text-white">Alle {slides.length} Folien</h2>
           </div>
           <button
@@ -61,11 +61,11 @@ export default function Overview({ current, onSelect, onClose }: Props) {
                   >
                     {i === 0 ? '★' : s.section}
                   </span>
-                  <span className="tnum text-[10px] font-bold text-white/25">
+                  <span className="tnum text-[10px] font-bold text-white">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <div className="mt-3 text-[9px] font-bold uppercase tracking-[0.16em] text-white/40">
+                <div className="mt-3 text-[9px] font-bold uppercase tracking-[0.16em] text-white">
                   {s.sectionLabel}
                 </div>
                 <div className="mt-1 line-clamp-3 text-[12px] font-bold leading-snug text-white/85">{s.title}</div>
@@ -78,7 +78,7 @@ export default function Overview({ current, onSelect, onClose }: Props) {
           })}
         </div>
 
-        <div className="mt-6 flex items-center gap-5 text-[10.5px] font-medium text-white/35">
+        <div className="mt-6 flex items-center gap-5 text-[10.5px] font-medium text-white">
           <span><kbd className="rounded bg-white/10 px-1.5 py-0.5 text-white/70">←</kbd> <kbd className="rounded bg-white/10 px-1.5 py-0.5 text-white/70">→</kbd> navigieren</span>
           <span><kbd className="rounded bg-white/10 px-1.5 py-0.5 text-white/70">F</kbd> Vollbild</span>
           <span><kbd className="rounded bg-white/10 px-1.5 py-0.5 text-white/70">G</kbd> Übersicht</span>

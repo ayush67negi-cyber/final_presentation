@@ -16,20 +16,20 @@ export default function Slide11Literatur({ index, total }: { index: number; tota
     <SlideFrame meta={meta} index={index} total={total} size="lg">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#0F766E] text-white shadow-sm">
+          <span className="grid h-8 w-8 place-items-center rounded-lg text-white accent-grad shadow-sm">
             <BookMarked className="h-4 w-4" strokeWidth={2.6} />
           </span>
-          <span className="ts-kicker text-[#334155]">Zehn Quellen · Primär- und Forschungsliteratur</span>
+          <span className="ts-kicker text-ink-2">Zehn Quellen · Primär- und Forschungsliteratur</span>
         </div>
-        <span className="text-[15px] font-medium italic text-[#334155]">Zitierweise gemäß den Vorgaben des Seminars</span>
+        <span className="text-[15px] font-medium italic text-ink-2">Zitierweise gemäß den Vorgaben des Seminars</span>
       </div>
 
-      <div className="card mt-3 grid min-h-0 flex-1 grid-cols-2 gap-0 overflow-hidden !rounded-[24px] !border-[#0F766E]/20">
+      <div className="card mt-3 grid min-h-0 flex-1 grid-cols-2 gap-0 overflow-hidden !rounded-[24px] !border-accent/25">
         {columns.map((col, ci) => (
           <div
             key={ci}
-            className={`flex flex-col justify-between px-8 py-4 ${
-              ci === 0 ? 'border-r border-[#0F766E]/15' : ''
+            className={`flex flex-col justify-between px-8 py-3 ${
+              ci === 0 ? 'border-r border-accent/20' : ''
             }`}
           >
             {col.map((r, i) => {
@@ -42,23 +42,23 @@ export default function Slide11Literatur({ index, total }: { index: number; tota
                   transition={{ delay: 0.08 + n * 0.03, duration: 0.4 }}
                   className="flex min-h-0 gap-3"
                 >
-                  <span className="tnum mt-[3px] w-6 shrink-0 text-[14px] font-extrabold text-[#0F766E]">
+                  <span className="tnum mt-[3px] w-6 shrink-0 text-[16px] font-extrabold text-accent">
                     {String(n).padStart(2, '0')}
                   </span>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                      <span className="text-[16.5px] font-bold leading-snug text-[#0F172A]">{r.authors}</span>
-                      <span className="tnum shrink-0 rounded-md border border-teal-300 bg-teal-100 px-2 py-0.5 text-[12.5px] font-semibold text-teal-900">
+                      <span className="text-[18.5px] font-bold leading-snug text-ink">{r.authors}</span>
+                      <span className="tnum shrink-0 rounded-md border border-accent/40 bg-accent/15 px-2.5 py-0.5 text-[14px] font-bold text-accent">
                         {r.year}
                       </span>
                     </div>
 
-                    <div className="mt-1 line-clamp-2 text-[15px] font-medium leading-[1.35] text-[#1E293B]">
+                    <div className="mt-1 line-clamp-2 text-[17px] font-medium leading-[1.32] text-ink">
                       {r.title}
                     </div>
 
-                    <div className="mt-1 line-clamp-2 text-[13.5px] font-normal leading-[1.4] text-[#334155]">
+                    <div className="mt-1 line-clamp-2 text-[16px] font-normal leading-[1.35] text-ink-2">
                       {r.source}
                     </div>
                   </div>
@@ -75,11 +75,11 @@ export default function Slide11Literatur({ index, total }: { index: number; tota
         transition={{ delay: 0.6, duration: 0.5 }}
         className="mt-2.5 flex items-center justify-between"
       >
-        <span className="flex items-center gap-2 text-[13px] font-semibold tracking-wide text-[#334155]">
-          <Library className="h-4 w-4 text-[#0F766E]" strokeWidth={2.6} />
+        <span className="flex items-center gap-2 text-[13px] font-semibold tracking-wide text-ink-2">
+          <Library className="h-4 w-4 text-accent" strokeWidth={2.6} />
           Primärquelle: Aenne Burda – Die Wirtschaftswunderfrau (ARD, 2018)
         </span>
-        <span className="text-[13px] font-medium text-[#334155]">
+        <span className="text-[13px] font-medium text-ink-2">
           Alle Quellen sind im Handout vollständig aufgeführt.
         </span>
       </motion.div>

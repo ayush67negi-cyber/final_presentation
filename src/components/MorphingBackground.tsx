@@ -1,15 +1,15 @@
 import { motion } from 'framer-motion';
 
 /**
- * Persistent morphing background.
+ * Persistent morphing background — mounted once, never unmounted.
  *
- * Mounted once (it never unmounts while presenting), so slide changes only
- * *morph* the orbs instead of re-creating them. `fixed` inside the scaled
- * 1600 × 900 stage resolves to the stage box, so it always fills exactly 16:9.
- *
- * Opacity stays inside 0.18 – 0.28 to keep dark text and glass cards razor
- * sharp on a classroom projector.
+ * Restrained editorial glow: ONE burgundy accent + antique gold + a warm
+ * champagne, tuned per mode (light: soft warm ivory, dark: moody obsidian).
+ * No rainbow rotation between slides — only a slow drift and a gentle
+ * colour/shape morph on navigation.
  */
+
+type Mode = 'light' | 'dark';
 
 type OrbPreset = { c: string; x: number; y: number; s: number; r: number; br: string };
 
@@ -19,100 +19,96 @@ const MORPH_SHAPES = [
   '55% 45% 35% 65% / 50% 60% 40% 50%',
 ];
 
-/** static canvas geometry of the three orbs */
 const ORB_BOX = [
-  { size: 700, top: -260, left: -200 },
-  { size: 760, top: 400, left: 1000 },
-  { size: 580, top: 500, left: -160 },
+  { size: 720, top: -280, left: -220 },
+  { size: 780, top: 380, left: 980 },
+  { size: 560, top: 520, left: -140 },
 ];
 
-/** vibrant palette per narrative block */
-const COLOR_GROUPS: [string, string, string][] = [
-  ['#E11D48', '#F59E0B', '#FB7185'], // Titelfolie & Einleitung — crimson / gold / coral
-  ['#2563EB', '#0D9488', '#38BDF8'], // Forschungsstand & -lücke — cobalt / teal / cyan
-  ['#4F46E5', '#F59E0B', '#F43F5E'], // Forschungsfragen — indigo / amber / rose
-  ['#E11D48', '#FF3366', '#FBBF24'], // Hauptteil 1 — deep crimson / sunset / gold
-  ['#F59E0B', '#0D9488', '#2563EB'], // Hauptteil 2 — amber / emerald-teal / cobalt
-  ['#10B981', '#F59E0B', '#E11D48'], // Fazit, Literatur & Dank — emerald / gold / crimson
-];
+/** two-colour system: burgundy family + gold, per mode */
+const PALETTE: Record<Mode, [string, string, string]> = {
+  light: ['#9F1239', '#B45309', '#E7C6A5'],
+  dark: ['#E11D48', '#FBBF24', '#7F1D3A'],
+};
 
-/** per-group drift so the composition travels as the talk progresses */
-const GROUP_POS: [number, number][][] = [
+const ORB_OPACITY: Record<Mode, [number, number, number]> = {
+  light: [0.2, 0.16, 0.14],
+  dark: [0.24, 0.17, 0.16],
+};
+
+/** slow positional drift so the composition travels subtly as the talk progresses */
+const GROUP_POSITION: [number, number][][] = [
   [
     [0, 0],
     [0, 0],
     [0, 0],
   ],
   [
-    [-46, 62],
-    [64, -74],
-    [-34, 34],
+    [-40, 50],
+    [56, -60],
+    [-28, 26],
   ],
   [
-    [56, -42],
-    [-86, 54],
-    [74, 22],
+    [48, -36],
+    [-70, 44],
+    [60, 18],
   ],
   [
-    [-64, -34],
-    [44, 64],
-    [-54, -62],
+    [-54, -28],
+    [38, 52],
+    [-44, -50],
   ],
   [
-    [62, 42],
-    [-44, -52],
-    [46, 72],
+    [52, 34],
+    [-38, -44],
+    [38, 58],
   ],
   [
-    [-34, 34],
-    [34, 42],
-    [-64, -22],
+    [-28, 28],
+    [28, 34],
+    [-52, -18],
   ],
 ];
 
 const groupOf = (index: number) =>
   index <= 1 ? 0 : index <= 3 ? 1 : index === 4 ? 2 : index <= 6 ? 3 : index <= 8 ? 4 : 5;
 
-function presetFor(index: number): OrbPreset[] {
+function presetFor(index: number, mode: Mode): OrbPreset[] {
   const g = groupOf(index);
-  const colors = COLOR_GROUPS[g];
-  const pos = GROUP_POS[g];
-  const jitter = (index % 2) * 18;
+  const colors = PALETTE[mode];
+  const pos = GROUP_POSITION[g];
+  const jitter = (index % 2) * 14;
 
   return colors.map((c, i) => ({
     c,
     x: pos[i][0] + (i % 2 === 0 ? jitter : -jitter),
     y: pos[i][1] + (i % 2 === 0 ? -jitter : jitter),
-    s: 1 + ((index + i) % 3) * 0.045,
-    r: [0, -8, 12][i] + g * 5,
+    s: 1 + ((index + i) % 3) * 0.04,
+    r: [0, -8, 12][i] + g * 4,
     br: MORPH_SHAPES[(index + i) % MORPH_SHAPES.length],
   }));
 }
 
-const ORB_OPACITY = [0.26, 0.22, 0.2];
 const BREATH = [17, 21, 25];
 
-export default function MorphingBackground({ index }: { index: number }) {
-  const presets = presetFor(index);
+export default function MorphingBackground({ index, mode }: { index: number; mode: Mode }) {
+  const presets = presetFor(index, mode);
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#FFFBF5]"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      style={{ backgroundColor: 'var(--tp-canvas)' }}
       aria-hidden="true"
     >
       {ORB_BOX.map((box, i) => (
-        <div
-          key={i}
-          className="absolute"
-          style={{ width: box.size, height: box.size, top: box.top, left: box.left }}
-        >
+        <div key={i} className="absolute" style={{ width: box.size, height: box.size, top: box.top, left: box.left }}>
           {/* ambient breathing loop — independent of the slide morph */}
           <motion.div
             className="h-full w-full will-change-transform"
             style={{ transform: 'translateZ(0)' }}
             animate={{
-              x: [0, i === 1 ? -26 : 22, 0],
-              y: [0, i === 2 ? -20 : 18, 0],
+              x: [0, i === 1 ? -24 : 20, 0],
+              y: [0, i === 2 ? -18 : 16, 0],
               scale: [1, 1.05, 1],
               rotate: [0, i % 2 === 0 ? 5 : -6, 0],
             }}
@@ -121,7 +117,7 @@ export default function MorphingBackground({ index }: { index: number }) {
             {/* slide-synced colour, shape and position morph */}
             <motion.div
               className="h-full w-full blur-[110px]"
-              style={{ opacity: ORB_OPACITY[i], transform: 'translateZ(0)' }}
+              style={{ transform: 'translateZ(0)' }}
               initial={false}
               animate={{
                 backgroundColor: presets[i].c,
@@ -130,6 +126,7 @@ export default function MorphingBackground({ index }: { index: number }) {
                 y: presets[i].y,
                 scale: presets[i].s,
                 rotate: presets[i].r,
+                opacity: ORB_OPACITY[mode][i],
               }}
               transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
             />
@@ -139,10 +136,10 @@ export default function MorphingBackground({ index }: { index: number }) {
 
       {/* editorial grid texture */}
       <div
-        className="absolute inset-0 opacity-[0.5]"
+        className="absolute inset-0 opacity-40"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(23,17,15,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(23,17,15,0.045) 1px, transparent 1px)',
+            'linear-gradient(to right, color-mix(in srgb, var(--tp-ink) 5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--tp-ink) 5%, transparent) 1px, transparent 1px)',
           backgroundSize: '80px 80px',
           maskImage: 'radial-gradient(90% 75% at 50% 40%, #000 25%, transparent 100%)',
           WebkitMaskImage: 'radial-gradient(90% 75% at 50% 40%, #000 25%, transparent 100%)',
