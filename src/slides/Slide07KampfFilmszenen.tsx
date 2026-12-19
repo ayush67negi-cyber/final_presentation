@@ -59,8 +59,8 @@ export default function Slide07KampfFilmszenen({ index, total, onOpenFilm }: Pro
               ))}
             </div>
 
-            <div className="mt-3 flex items-center gap-2.5 rounded-xl accent-grad px-4 py-2.5 text-white">
-              <Star className="h-4 w-4 shrink-0 text-[#FFD79A]" strokeWidth={2.6} />
+            <div className="mt-3 flex items-center gap-2.5 rounded-xl accent-grad px-4 py-2.5 text-[var(--tp-on-accent)]">
+              <Star className="h-4 w-4 shrink-0 text-[var(--tp-on-accent)]" strokeWidth={2.6} />
               <p className="ts-small font-semibold leading-snug">
                 Symbol: Kampf für wirtschaftliche Unabhängigkeit und persönliche Freiheit.
               </p>

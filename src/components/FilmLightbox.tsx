@@ -53,7 +53,7 @@ export default function FilmLightbox({ id, layoutId, onClose, onNavigate }: Prop
         >
           <div className="flex items-center justify-between gap-6">
             <div className="flex items-end gap-4">
-              <div className="accent-grad grid h-11 w-11 shrink-0 place-items-center rounded-xl text-white">
+              <div className="accent-grad grid h-11 w-11 shrink-0 place-items-center rounded-xl text-[var(--tp-on-accent)]">
                 <span className="display text-[17px] leading-none">{String(shot.id).padStart(2, '0')}</span>
               </div>
               <div>
@@ -91,7 +91,7 @@ export default function FilmLightbox({ id, layoutId, onClose, onNavigate }: Prop
                 type="button"
                 onClick={onClose}
                 aria-label="Schließen"
-                className="accent-grad grid h-10 w-10 place-items-center rounded-full text-white shadow-lg transition hover:scale-105"
+                className="accent-grad grid h-10 w-10 place-items-center rounded-full text-[var(--tp-on-accent)] shadow-lg transition hover:scale-105"
               >
                 <X className="h-4 w-4" strokeWidth={2.8} />
               </button>

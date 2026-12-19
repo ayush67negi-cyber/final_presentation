@@ -15,7 +15,7 @@ export default function Overview({ current, onSelect, onClose }: Props) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-[90] overflow-auto bg-[#150e12]/95 px-10 py-8 backdrop-blur-xl"
+      className="fixed inset-0 z-[90] overflow-auto bg-[#0B1120]/95 px-10 py-8 backdrop-blur-xl"
       onClick={onClose}
     >
       <div className="mx-auto max-w-[1240px]" onClick={(e) => e.stopPropagation()}>

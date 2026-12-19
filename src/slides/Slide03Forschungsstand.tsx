@@ -36,7 +36,7 @@ export default function Slide03Forschungsstand({ index, total }: { index: number
           <MorphCard key={it.n} slot={`card-slot-${i + 1}`} className="overflow-hidden" delay={0.08 + i * 0.06}>
             <div className="flex h-full flex-col justify-center p-6">
               <div className="flex items-center gap-3">
-                <span className="tnum rounded-lg accent-bg px-2.5 py-1 text-[15px] font-extrabold text-white">
+                <span className="tnum rounded-lg accent-bg px-2.5 py-1 text-[15px] font-extrabold text-[var(--tp-on-accent)]">
                   {it.n}
                 </span>
                 <span className="ts-kicker text-ink-2">Gelesener Text</span>
@@ -55,7 +55,7 @@ export default function Slide03Forschungsstand({ index, total }: { index: number
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.45 + i * 0.06 }}
               >
-                <span className="h-1.5 w-1.5 rounded-full accent-bg" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--tp-steel)]" />
                 Beitrag zum Forschungsstand
               </motion.span>
             </div>

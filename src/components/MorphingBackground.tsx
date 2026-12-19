@@ -3,10 +3,9 @@ import { motion } from 'framer-motion';
 /**
  * Persistent morphing background — mounted once, never unmounted.
  *
- * Restrained editorial glow: ONE burgundy accent + antique gold + a warm
- * champagne, tuned per mode (light: soft warm ivory, dark: moody obsidian).
- * No rainbow rotation between slides — only a slow drift and a gentle
- * colour/shape morph on navigation.
+ * Restrained institutional glow: Oxford navy + slate + antique gold by day,
+ * royal slate + warm gold by night. No pink, no rainbow rotation between
+ * slides — only a slow drift and a gentle colour/shape morph on navigation.
  */
 
 type Mode = 'light' | 'dark';
@@ -25,15 +24,15 @@ const ORB_BOX = [
   { size: 560, top: 520, left: -140 },
 ];
 
-/** two-colour system: burgundy family + gold, per mode */
+/** navy + gold system, per mode (no pink anywhere) */
 const PALETTE: Record<Mode, [string, string, string]> = {
-  light: ['#9F1239', '#B45309', '#E7C6A5'],
-  dark: ['#E11D48', '#FBBF24', '#7F1D3A'],
+  light: ['#1B365D', '#334155', '#C59B27'],
+  dark: ['#1E3A8A', '#D97706', '#1E3A8A'],
 };
 
 const ORB_OPACITY: Record<Mode, [number, number, number]> = {
-  light: [0.2, 0.16, 0.14],
-  dark: [0.24, 0.17, 0.16],
+  light: [0.06, 0.05, 0.08],
+  dark: [0.14, 0.1, 0.1],
 };
 
 /** slow positional drift so the composition travels subtly as the talk progresses */

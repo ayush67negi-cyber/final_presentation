@@ -25,7 +25,7 @@ export default function Slide10Fazit({ index, total }: { index: number; total: n
             className="flex min-h-0 flex-1 items-center gap-6 rounded-[22px] border px-8"
             style={{ borderColor: 'var(--color-line)', backgroundColor: 'var(--color-surface)' }}
           >
-            <span className="accent-grad grid h-[58px] w-[58px] shrink-0 place-items-center rounded-xl text-white shadow-[0_14px_28px_-18px_rgba(15,17,21,0.6)]">
+            <span className="accent-grad grid h-[58px] w-[58px] shrink-0 place-items-center rounded-xl text-[var(--tp-on-accent)] shadow-[0_14px_28px_-18px_rgba(15,17,21,0.6)]">
               <span className="tnum serif text-[24px] font-bold leading-none">{String(i + 1).padStart(2, '0')}</span>
             </span>
 

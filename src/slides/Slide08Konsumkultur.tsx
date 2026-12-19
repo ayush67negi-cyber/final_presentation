@@ -34,7 +34,7 @@ export default function Slide08Konsumkultur({ index, total }: { index: number; t
             <div className="flex h-full flex-col p-7">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3.5">
-                  <span className="accent-grad grid h-[56px] w-[56px] place-items-center rounded-2xl text-white shadow-[0_16px_30px_-16px_rgba(15,17,21,0.6)]">
+                  <span className="accent-grad grid h-[56px] w-[56px] place-items-center rounded-2xl text-[var(--tp-on-accent)] shadow-[0_16px_30px_-16px_rgba(15,17,21,0.6)]">
                     <ShoppingBag className="h-6 w-6" strokeWidth={2.2} />
                   </span>
                   <div>
@@ -77,7 +77,7 @@ export default function Slide08Konsumkultur({ index, total }: { index: number; t
                   <BookOpen className="h-5 w-5 text-accent" strokeWidth={2.4} />
                   <span className="ts-kicker text-accent">Wissenschaftlicher Fokus</span>
                 </div>
-                <span className="tnum rounded-full accent-bg px-3 py-1 text-[14px] font-extrabold text-white">2025</span>
+                <span className="tnum rounded-full accent-bg px-3 py-1 text-[14px] font-extrabold text-[var(--tp-on-accent)]">2025</span>
               </div>
 
               <div className="mt-4">
@@ -113,7 +113,7 @@ export default function Slide08Konsumkultur({ index, total }: { index: number; t
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="accent-grad flex h-[136px] items-center gap-6 rounded-[24px] px-8 text-white shadow-[0_30px_60px_-40px_rgba(136,19,55,0.9)]"
+          className="accent-grad flex h-[136px] items-center gap-6 rounded-[24px] px-8 text-[var(--tp-on-accent)] shadow-[0_30px_60px_-40px_rgba(11,17,32,0.62)]"
         >
           <span className="grid h-[64px] w-[64px] shrink-0 place-items-center rounded-full bg-white/15 ring-1 ring-white/40">
             <Scissors className="h-7 w-7" strokeWidth={2.2} />

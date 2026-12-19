@@ -54,7 +54,7 @@ export default function AdminPanel({ open, onClose }: Props) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[95] flex items-stretch justify-end bg-[#150e12]/80 backdrop-blur-md"
+          className="fixed inset-0 z-[95] flex items-stretch justify-end bg-[#0B1120]/80 backdrop-blur-md"
           onClick={onClose}
         >
           <motion.aside
@@ -63,7 +63,7 @@ export default function AdminPanel({ open, onClose }: Props) {
             exit={{ x: 40, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 220, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-full w-[520px] flex-col overflow-y-auto bg-[#FFFBF5] p-7 shadow-2xl"
+            className="flex h-full w-[520px] flex-col overflow-y-auto bg-[#F8F9FA] p-7 shadow-2xl"
           >
             <div className="flex items-start justify-between">
               <div>
@@ -95,7 +95,7 @@ export default function AdminPanel({ open, onClose }: Props) {
                 <span
                   className={`flex items-center gap-1.5 rounded-full px-2 py-1 text-[9px] font-bold uppercase tracking-wide ${
                     cloud === 'online'
-                      ? 'bg-emerald-100 text-emerald-700'
+                      ? 'bg-canvas text-ink'
                       : cloud === 'offline'
                         ? 'bg-amber-100 text-amber-700'
                         : 'bg-line/50 text-ink-2'
@@ -134,7 +134,7 @@ export default function AdminPanel({ open, onClose }: Props) {
             {msg && (
               <div
                 className={`mt-3 flex items-start gap-2 rounded-xl p-3 text-[11px] font-semibold ${
-                  msg.type === 'ok' ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-700'
+                  msg.type === 'ok' ? 'border border-line bg-canvas text-ink' : 'border border-line bg-canvas text-accent'
                 }`}
               >
                 {msg.type === 'ok' ? (
@@ -174,7 +174,7 @@ export default function AdminPanel({ open, onClose }: Props) {
                       <div className="truncate text-[9.5px] font-medium text-ink-2">{shot.title}</div>
                       <div className="mt-1 flex items-center gap-1 text-[8.5px] font-bold uppercase tracking-wide">
                         {remote ? (
-                          <span className="flex items-center gap-1 text-emerald-600">
+                          <span className="flex items-center gap-1 text-gold">
                             <CloudUpload className="h-2.5 w-2.5" strokeWidth={3} /> Supabase
                           </span>
                         ) : (

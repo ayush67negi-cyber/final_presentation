@@ -22,7 +22,7 @@ export default function FilmCard({ shot, layoutPrefix, onOpen, className = '', c
       aria-label={`${shot.label} vergrößern – ${shot.title} (${shot.timecode})`}
       className={`film-card group block text-left ${className}`}
     >
-      <div className="relative overflow-hidden bg-[#1b1216]" style={{ aspectRatio: '16 / 9' }}>
+      <div className="relative overflow-hidden bg-[#0B1120]" style={{ aspectRatio: '16 / 9' }}>
         <motion.div layoutId={layoutId} className="absolute inset-0">
           <FilmImage
             id={shot.id}

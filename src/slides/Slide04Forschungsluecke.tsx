@@ -20,7 +20,7 @@ export default function Slide04Forschungsluecke({ index, total }: { index: numbe
         {points.map((text, i) => (
           <MorphCard key={i} slot={`card-slot-${i + 1}`} className="min-h-0 flex-1 overflow-hidden" delay={0.08 + i * 0.07}>
             <div className="flex h-full items-center gap-6 px-8 py-5">
-              <span className="accent-grad grid h-[64px] w-[64px] shrink-0 place-items-center rounded-2xl text-white shadow-[0_16px_30px_-18px_rgba(15,17,21,0.6)]">
+              <span className="accent-grad grid h-[64px] w-[64px] shrink-0 place-items-center rounded-2xl text-[var(--tp-on-accent)] shadow-[0_16px_30px_-18px_rgba(15,17,21,0.6)]">
                 {i === 0 ? (
                   <BookMarked className="h-7 w-7" strokeWidth={2.2} />
                 ) : (

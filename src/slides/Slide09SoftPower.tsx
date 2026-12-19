@@ -15,7 +15,7 @@ export default function Slide09SoftPower({ index, total }: { index: number; tota
           <MorphCard slot="card-slot-1" className="overflow-hidden">
             <div className="flex h-full flex-col p-7">
               <div className="flex items-center gap-3.5">
-                <span className="accent-grad grid h-[56px] w-[56px] shrink-0 place-items-center rounded-2xl text-white shadow-[0_16px_30px_-16px_rgba(15,17,21,0.6)]">
+                <span className="accent-grad grid h-[56px] w-[56px] shrink-0 place-items-center rounded-2xl text-[var(--tp-on-accent)] shadow-[0_16px_30px_-16px_rgba(15,17,21,0.6)]">
                   <Landmark className="h-6 w-6" strokeWidth={2.2} />
                 </span>
                 <div>
@@ -63,7 +63,7 @@ export default function Slide09SoftPower({ index, total }: { index: number; tota
                   initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
                   animate={{ opacity: 1, scale: 1, rotate: -3 }}
                   transition={{ delay: 0.25, duration: 0.6 }}
-                  className="accent-grad shrink-0 rounded-2xl px-4 py-2 text-white shadow-lg"
+                  className="accent-grad shrink-0 rounded-2xl px-4 py-2 text-[var(--tp-on-accent)] shadow-lg"
                 >
                   <span className="serif tnum text-[32px] leading-none font-bold">1987</span>
                 </motion.div>
@@ -102,7 +102,7 @@ export default function Slide09SoftPower({ index, total }: { index: number; tota
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="accent-grad flex h-[136px] items-center gap-6 rounded-[24px] px-8 text-white shadow-[0_30px_60px_-40px_rgba(136,19,55,0.9)]"
+          className="accent-grad flex h-[136px] items-center gap-6 rounded-[24px] px-8 text-[var(--tp-on-accent)] shadow-[0_30px_60px_-40px_rgba(11,17,32,0.62)]"
         >
           <span className="grid h-[64px] w-[64px] shrink-0 place-items-center rounded-full bg-white/15 ring-1 ring-white/40">
             <Globe2 className="h-7 w-7" strokeWidth={2.2} />
