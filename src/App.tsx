@@ -65,6 +65,8 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', mode);
     window.localStorage.setItem('burda-theme', mode);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', mode === 'dark' ? '#0F1115' : '#FAF8F5');
   }, [mode]);
 
   const toggleMode = useCallback(() => setMode((m) => (m === 'dark' ? 'light' : 'dark')), []);
