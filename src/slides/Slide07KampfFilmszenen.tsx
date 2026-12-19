@@ -12,7 +12,7 @@ type Props = { index: number; total: number; onOpenFilm: (id: number, layoutId: 
 export default function Slide07KampfFilmszenen({ index, total, onOpenFilm }: Props) {
   return (
     <SlideFrame meta={meta} index={index} total={total} size="sm">
-      <div className="grid h-[200px] grid-cols-2 gap-5">
+      <div className="grid h-[196px] grid-cols-2 gap-5">
         {/* quotes from the film */}
         <MorphCard slot="card-slot-1" className="overflow-hidden">
           <div className="flex h-full flex-col justify-center p-6">
@@ -21,17 +21,17 @@ export default function Slide07KampfFilmszenen({ index, total, onOpenFilm }: Pro
                 <Quote className="h-4 w-4 accent-text" strokeWidth={2.8} />
                 <span className="ts-kicker accent-text">Im Film · Franz</span>
               </div>
-              <span className="ts-kicker text-ink/30">Ihr Kampf</span>
+              <span className="ts-kicker text-ink-2">Ihr Kampf</span>
             </div>
 
             <div className="mt-2.5 space-y-1.5">
-              <p className="ts-quote-sm text-ink/90">„Ohne mich bist du nichts.“</p>
-              <p className="ts-quote-sm text-ink/90">„Du hast kein Konto, wie willst du da Geschäfte machen?“</p>
+              <p className="ts-quote-sm text-ink">„Ohne mich bist du nichts.“</p>
+              <p className="ts-quote-sm text-ink">„Du hast kein Konto, wie willst du da Geschäfte machen?“</p>
             </div>
 
-            <div className="mt-3 flex items-start gap-2 border-t border-ink/[0.08] pt-2.5">
+            <div className="mt-3 flex items-start gap-2 border-t border-line pt-2.5">
               <ArrowRight className="mt-[5px] h-4 w-4 shrink-0 accent-text" strokeWidth={2.6} />
-              <p className="ts-small text-ink/60">
+              <p className="ts-small text-ink">
                 Betrug, Spott der Familie, hohe Schulden → sie übernimmt den Verlag. Ziel: eigenes Geld, eigene
                 Entscheidungen.
               </p>
@@ -44,7 +44,7 @@ export default function Slide07KampfFilmszenen({ index, total, onOpenFilm }: Pro
           <div className="flex h-full flex-col justify-center p-6">
             <div className="flex items-center justify-between">
               <span className="ts-kicker accent-text">Meilensteine</span>
-              <span className="ts-kicker text-ink/30">Verlag &amp; Zeitschrift</span>
+              <span className="ts-kicker text-ink-2">Verlag &amp; Zeitschrift</span>
             </div>
 
             <div className="mt-2.5 grid grid-cols-2 gap-3">
@@ -52,14 +52,14 @@ export default function Slide07KampfFilmszenen({ index, total, onOpenFilm }: Pro
                 { year: '1950', text: '„Burda Moden“ erscheint — mit einfachen Schnittmustern.' },
                 { year: '1955', text: 'Die Schnittmuster werden kostenlos (Törnvall).' },
               ].map((m) => (
-                <div key={m.year} className="rounded-xl bg-ink/[0.03] px-3 py-2">
+                <div key={m.year} className="rounded-xl bg-line/50 px-3 py-2">
                   <span className="ts-year accent-text block text-[28px]">{m.year}</span>
-                  <p className="ts-small mt-1 leading-snug text-ink/65">{m.text}</p>
+                  <p className="ts-small mt-1 leading-snug text-ink">{m.text}</p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-3 flex items-center gap-2.5 rounded-xl bg-ink px-3.5 py-2.5 text-white">
+            <div className="mt-3 flex items-center gap-2.5 rounded-xl accent-grad px-4 py-2.5 text-white">
               <Star className="h-4 w-4 shrink-0 text-[#FFD79A]" strokeWidth={2.6} />
               <p className="ts-small font-semibold leading-snug">
                 Symbol: Kampf für wirtschaftliche Unabhängigkeit und persönliche Freiheit.
@@ -73,15 +73,15 @@ export default function Slide07KampfFilmszenen({ index, total, onOpenFilm }: Pro
       <div className="mt-3.5 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Clapperboard className="h-4 w-4 accent-text" strokeWidth={2.6} />
-          <span className="ts-kicker text-ink/45">Filmszenen · Teil 1 · zwei Screenshots</span>
+          <span className="ts-kicker text-ink-2">Filmszenen · Teil 1 · zwei Screenshots</span>
         </div>
-        <div className="flex items-center gap-1.5 text-[13px] font-semibold text-ink/35">
+        <div className="flex items-center gap-1.5 text-[13px] font-semibold text-ink-2">
           <Expand className="h-3.5 w-3.5" strokeWidth={2.6} />
           Bild anklicken — morphing Lightbox
         </div>
       </div>
 
-      <div className="mt-auto grid w-[1360px] max-w-full grid-cols-2 gap-6 self-center">
+      <div className="mt-auto grid w-[1320px] max-w-full grid-cols-2 gap-6 self-center">
         {filmShots.map((shot, i) => (
           <motion.div
             key={shot.id}

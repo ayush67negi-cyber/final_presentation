@@ -10,10 +10,12 @@ export const themes: Record<ThemeName, { accent: string; accent2: string; soft: 
 
 export type SlideMeta = {
   id: string;
-  /** 01 … 07 — the badge that morphs across slides */
+  /** 01 … 08 — the badge that morphs across slides */
   section: string;
   sectionLabel: string;
   title: string;
+  /** optional high-contrast sub-headline rendered under the title */
+  subtitle?: string;
   theme: ThemeName;
 };
 
@@ -29,75 +31,78 @@ export const slides: SlideMeta[] = [
     id: 'einleitung',
     section: '01',
     sectionLabel: 'Einleitung',
-    title: 'Mehr als Mode — Weibliches Unternehmertum im westdeutschen Wirtschaftswunder',
-    theme: 'cobalt',
+    title: 'Einleitung',
+    subtitle: 'Mehr als Mode — Weibliches Unternehmertum im westdeutschen Wirtschaftswunder',
+    theme: 'crimson',
   },
   {
     id: 'forschungsstand',
     section: '02',
     sectionLabel: 'Forschungsstand',
-    title: 'Vier Themen der Forschung',
-    theme: 'gold',
+    title: 'Forschungsstand',
+    subtitle: 'Im Forschungsstand werden vier Texte zum Film und zu seinem Thema gelesen und analysiert.',
+    theme: 'crimson',
   },
   {
     id: 'forschungsluecke',
     section: '03',
     sectionLabel: 'Forschungslücke',
-    title: 'Bisherige Forschung und die Forschungslücke',
-    theme: 'teal',
+    title: 'Forschungslücke',
+    theme: 'crimson',
   },
   {
     id: 'forschungsfragen',
     section: '04',
     sectionLabel: 'Forschungsfragen',
-    title: 'Zwei zentrale Forschungsfragen',
+    title: 'Forschungsfragen',
+    subtitle: 'Zwei zentrale Forschungsfragen',
     theme: 'crimson',
   },
   {
     id: 'hauptteil-1a',
     section: '05',
-    sectionLabel: 'Hauptteil 1 · a',
-    title: 'Frauen im Nachkriegswestdeutschland',
-    theme: 'teal',
+    sectionLabel: 'Nachkriegszeit',
+    title: 'Hauptteil 1 A',
+    theme: 'crimson',
   },
   {
     id: 'hauptteil-1b',
-    section: '05',
-    sectionLabel: 'Hauptteil 1 · a',
+    section: '06',
+    sectionLabel: 'Hauptteil 1 · A',
     title: 'Aenne Burda: Kampf, Freiheit & Filmszenen',
     theme: 'crimson',
   },
   {
     id: 'hauptteil-2a',
-    section: '06',
-    sectionLabel: 'Hauptteil 2 · b',
-    title: 'Wie trug Aenne Burda zur Entwicklung der Konsumkultur bei?',
-    theme: 'gold',
+    section: '07',
+    sectionLabel: 'Konsumkultur',
+    title: 'Hauptteil 2 B',
+    theme: 'crimson',
   },
   {
     id: 'hauptteil-2b',
-    section: '06',
-    sectionLabel: 'Hauptteil 2 · b',
-    title: 'Burda, Schnittmuster und das sich wandelnde internationale Image der BRD',
-    theme: 'cobalt',
+    section: '07',
+    sectionLabel: 'Internationales Image',
+    title: 'Hauptteil 2 B',
+    theme: 'crimson',
   },
   {
     id: 'fazit',
-    section: '07',
-    sectionLabel: 'Fazit / Schluss',
-    title: 'Fazit: Mehr als nur eine Geschäftsfrau',
-    theme: 'plum',
+    section: '08',
+    sectionLabel: 'Zusammenfassung',
+    title: 'Schluss',
+    theme: 'crimson',
   },
   {
     id: 'literatur',
-    section: '07',
+    section: '08',
     sectionLabel: 'Literaturverzeichnis',
     title: 'Literaturverzeichnis',
     theme: 'teal',
   },
   {
     id: 'danke',
-    section: '08',
+    section: '09',
     sectionLabel: 'Vielen Dank',
     title: 'Vielen Dank',
     theme: 'crimson',

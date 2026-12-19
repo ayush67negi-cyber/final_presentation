@@ -49,6 +49,10 @@ const slideVariants = {
 export default function App() {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [mode, setMode] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    return window.localStorage.getItem('burda-theme') === 'dark' ? 'dark' : 'light';
+  });
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
   const [overview, setOverview] = useState(false);
   const [admin, setAdmin] = useState(false);
@@ -56,6 +60,16 @@ export default function App() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [chromeVisible, setChromeVisible] = useState(true);
   const shotOverrides = useShotOverrides();
+
+  /* ——— light / dark theme (remembered across reloads) ——— */
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', mode);
+    window.localStorage.setItem('burda-theme', mode);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', mode === 'dark' ? '#0F1115' : '#FAF8F5');
+  }, [mode]);
+
+  const toggleMode = useCallback(() => setMode((m) => (m === 'dark' ? 'light' : 'dark')), []);
 
   /* preload all five film screenshots so the strip never flashes */
   useEffect(() => {
@@ -179,6 +193,11 @@ export default function App() {
           e.preventDefault();
           setOverview((v) => !v);
           break;
+        case 't':
+        case 'T':
+          e.preventDefault();
+          toggleMode();
+          break;
         default:
           break;
       }
@@ -186,7 +205,7 @@ export default function App() {
 
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [admin, goTo, lightbox, next, overview, prev, toggleFullscreen]);
+  }, [admin, goTo, lightbox, next, overview, prev, toggleFullscreen, toggleMode]);
 
   /* ——— chrome auto-hide while presenting in fullscreen ——— */
   useEffect(() => {
@@ -227,7 +246,7 @@ export default function App() {
       case 'forschungsfragen':
         return <Slide05Forschungsfragen index={i} total={TOTAL} />;
       case 'hauptteil-1a':
-        return <Slide06Nachkrieg index={i} total={TOTAL} onOpenFilm={openFilm} />;
+        return <Slide06Nachkrieg index={i} total={TOTAL} />;
       case 'hauptteil-1b':
         return <Slide07KampfFilmszenen index={i} total={TOTAL} onOpenFilm={openFilm} />;
       case 'hauptteil-2a':
@@ -259,7 +278,7 @@ export default function App() {
         <div className="stage">
           <LayoutGroup>
             {/* persistent — never unmounts, only morphs with the active slide */}
-            <MorphingBackground index={index} />
+            <MorphingBackground index={index} mode={mode} />
 
             <AnimatePresence initial={false} mode="wait" custom={direction}>
               <motion.div
@@ -300,6 +319,8 @@ export default function App() {
         onToggleOverview={() => setOverview((v) => !v)}
         onToggleFullscreen={toggleFullscreen}
         onOpenAdmin={() => setAdmin(true)}
+        mode={mode}
+        onToggleMode={toggleMode}
       />
 
       <AnimatePresence>

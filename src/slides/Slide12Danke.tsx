@@ -38,9 +38,9 @@ export default function Slide12Danke({ index, total, onRestart }: Props) {
       >
         <defs>
           <linearGradient id="stitch" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="#E11D48" stopOpacity="0.55" />
-            <stop offset="45%" stopColor="#F59E0B" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#0D9488" stopOpacity="0.55" />
+            <stop offset="0%" stopColor="var(--tp-accent)" stopOpacity="0.6" />
+            <stop offset="45%" stopColor="var(--tp-gold)" stopOpacity="0.65" />
+            <stop offset="100%" stopColor="var(--tp-accent-2)" stopOpacity="0.6" />
           </linearGradient>
         </defs>
         <motion.path
@@ -58,7 +58,7 @@ export default function Slide12Danke({ index, total, onRestart }: Props) {
         <motion.path
           d="M -40 800 C 260 800 360 660 620 660 C 900 660 960 760 1200 742"
           fill="none"
-          stroke="#E11D48"
+          stroke="var(--tp-accent)"
           strokeOpacity="0.16"
           strokeWidth="1.6"
           strokeLinecap="round"
@@ -77,16 +77,16 @@ export default function Slide12Danke({ index, total, onRestart }: Props) {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 2.2, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="relative grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-[#F59E0B] to-[#E11D48] text-white shadow-[0_18px_34px_-16px_rgba(225,29,72,0.75)]">
+        <div className="relative grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-[var(--tp-gold)] to-[var(--tp-accent)] text-white shadow-[0_18px_34px_-16px_rgba(225,29,72,0.75)]">
           <Scissors className="h-6 w-6" strokeWidth={2.2} />
           <motion.span
-            className="absolute inset-0 rounded-full ring-2 ring-[#F59E0B]/40"
+            className="absolute inset-0 rounded-full ring-2 ring-[var(--tp-gold)]/40"
             animate={{ scale: [1, 1.5], opacity: [0.55, 0] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: 'easeOut' }}
           />
         </div>
         <motion.span
-          className="absolute -top-3 -right-2 text-[#F59E0B]"
+          className="absolute -top-3 -right-2 text-[var(--tp-gold)]"
           animate={{ scale: [0.85, 1.15, 0.85], opacity: [0.7, 1, 0.7], rotate: [0, 18, 0] }}
           transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
         >
@@ -105,14 +105,14 @@ export default function Slide12Danke({ index, total, onRestart }: Props) {
             <span className="accent-grad grid h-7 w-7 place-items-center rounded-full text-white">
               <GraduationCap className="h-4 w-4" strokeWidth={2.5} />
             </span>
-            <span className="ts-kicker text-[12px] text-[#0F172A]">
+            <span className="ts-kicker text-[13px] text-ink">
               Abteilung der Germanistik · Doon Universität, Dehradun
             </span>
           </motion.div>
 
           <div className="flex items-baseline gap-1.5">
-            <span className="tnum text-[22px] font-extrabold leading-none text-ink/80">{pad(index + 1)}</span>
-            <span className="tnum text-[15px] font-bold text-ink/30">/ {pad(total)}</span>
+            <span className="tnum text-[22px] font-extrabold leading-none text-ink">{pad(index + 1)}</span>
+            <span className="tnum text-[15px] font-bold text-ink-2">/ {pad(total)}</span>
           </div>
         </div>
 
@@ -141,7 +141,7 @@ export default function Slide12Danke({ index, total, onRestart }: Props) {
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="display bg-gradient-to-r from-[#E11D48] via-[#C2185B] to-[#F59E0B] bg-clip-text text-center text-[176px] text-transparent"
+            className="display text-grad-accent text-center text-[176px]"
             style={{ WebkitTextFillColor: 'transparent' }}
           >
             Vielen Dank
@@ -151,7 +151,7 @@ export default function Slide12Danke({ index, total, onRestart }: Props) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="serif mt-2 text-center text-[46px] font-semibold tracking-[-0.02em] text-[#1E293B]"
+            className="serif mt-2 text-center text-[48px] font-semibold tracking-[-0.02em] text-ink"
           >
             für Ihre Aufmerksamkeit!
           </motion.p>
@@ -162,9 +162,9 @@ export default function Slide12Danke({ index, total, onRestart }: Props) {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="mt-5 flex items-center gap-3"
           >
-            <span className="h-[2px] w-16 rounded-full bg-gradient-to-r from-transparent to-[#E11D48]" />
-            <span className="h-2 w-2 rotate-45 bg-[#F59E0B]" />
-            <span className="h-[2px] w-16 rounded-full bg-gradient-to-l from-transparent to-[#0D9488]" />
+            <span className="h-[2px] w-16 rounded-full bg-gradient-to-r from-transparent to-[var(--tp-accent)]" />
+            <span className="h-2 w-2 rotate-45 bg-[var(--tp-gold)]" />
+            <span className="h-[2px] w-16 rounded-full bg-gradient-to-l from-transparent to-[var(--tp-accent-2)]" />
           </motion.div>
 
           {/* Q&A callout with shimmering gradient border */}
@@ -178,20 +178,20 @@ export default function Slide12Danke({ index, total, onRestart }: Props) {
               className="absolute left-1/2 top-1/2 h-[260%] w-[260%] -translate-x-1/2 -translate-y-1/2"
               style={{
                 background:
-                  'conic-gradient(from 0deg, #E11D48, #F59E0B, #0D9488, #2563EB, #DB2777, #E11D48)',
+                  'conic-gradient(from 0deg, var(--tp-accent), var(--tp-gold), var(--tp-accent-2), var(--tp-accent))',
               }}
               animate={{ rotate: 360 }}
               transition={{ duration: 9, repeat: Infinity, ease: 'linear' }}
             />
-            <div className="relative flex items-center gap-3.5 rounded-full bg-[#FFFBF5] px-9 py-4">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-[#0F172A] text-white">
+            <div className="relative flex items-center gap-3.5 rounded-full bg-canvas px-9 py-4">
+              <span className="grid h-9 w-9 place-items-center rounded-full accent-grad text-white">
                 <MessageCircleQuestion className="h-[18px] w-[18px]" strokeWidth={2.4} />
               </span>
-              <span className="text-[20px] font-bold tracking-tight text-[#0F172A]">
+              <span className="text-[22px] font-extrabold tracking-tight text-ink">
                 Haben Sie noch Fragen?
               </span>
-              <span className="h-5 w-px bg-[#0F172A]/15" />
-              <span className="text-[19px] font-medium text-[#334155]">Wir freuen uns auf die Diskussion.</span>
+              <span className="h-5 w-px bg-line" />
+              <span className="text-[21px] font-medium text-ink-2">Wir freuen uns auf die Diskussion.</span>
             </div>
           </motion.div>
         </div>
@@ -201,35 +201,35 @@ export default function Slide12Danke({ index, total, onRestart }: Props) {
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="relative rounded-[26px] border border-white/70 bg-white/55 px-7 py-5 shadow-[0_30px_60px_-40px_rgba(23,17,15,0.55)] backdrop-blur-xl"
+          className="relative rounded-[26px] border border-line bg-surface/85 px-7 py-5 shadow-[0_30px_60px_-40px_rgba(15,17,21,0.45)] backdrop-blur-xl"
         >
           <div
             className="pointer-events-none absolute inset-0 rounded-[26px] opacity-70"
             style={{
               background:
-                'linear-gradient(120deg, rgba(225,29,72,0.10), rgba(255,255,255,0) 35%, rgba(13,148,136,0.12) 70%, rgba(245,158,11,0.12))',
+                'linear-gradient(120deg, color-mix(in srgb, var(--tp-accent) 12%, transparent), transparent 42%, color-mix(in srgb, var(--tp-gold) 14%, transparent) 100%)',
             }}
           />
           <div className="relative flex items-center gap-7">
-            <div className="min-w-0 max-w-[430px]">
-              <div className="ts-kicker text-[11px] text-[#0F766E]">Projekt</div>
-              <p className="serif mt-1.5 text-[19px] font-semibold leading-snug tracking-tight text-[#0F172A]">
+            <div className="min-w-0 max-w-[400px]">
+              <div className="ts-kicker text-accent">Projekt</div>
+              <p className="serif mt-1.5 text-[21px] font-semibold leading-snug tracking-tight text-ink">
                 Mehr als Mode: Weibliches Unternehmertum im westdeutschen Wirtschaftswunder
               </p>
             </div>
 
-            <div className="h-16 w-px shrink-0 bg-[#0F172A]/10" />
+            <div className="h-16 w-px shrink-0 bg-line" />
 
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <Users className="h-3.5 w-3.5 text-[#E11D48]" strokeWidth={2.6} />
-                <span className="ts-kicker text-[11px] text-[#334155]">Gruppe</span>
+                <Users className="h-3.5 w-3.5 text-accent" strokeWidth={2.6} />
+                <span className="ts-kicker text-[13px] text-ink-2">Gruppe</span>
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {groupMembers.map((m) => (
                   <span
                     key={m}
-                    className="rounded-full border border-[#0F172A]/10 bg-white/85 px-3 py-1 text-[13.5px] font-semibold text-[#1E293B] shadow-sm"
+                    className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-[15px] font-bold text-ink shadow-sm"
                   >
                     {m}
                   </span>
@@ -237,10 +237,10 @@ export default function Slide12Danke({ index, total, onRestart }: Props) {
               </div>
             </div>
 
-            <div className="h-16 w-px shrink-0 bg-[#0F172A]/10" />
+            <div className="h-16 w-px shrink-0 bg-line" />
 
             <div className="flex shrink-0 flex-col items-end gap-2.5">
-              <span className="rounded-full border border-[#0F172A]/10 bg-white/85 px-3.5 py-1.5 text-[13.5px] font-semibold text-[#334155] shadow-sm">
+              <span className="rounded-full border border-line bg-surface px-4 py-1.5 text-[15px] font-bold text-ink-2 shadow-sm">
                 Betreuer: Rahul Pandey
               </span>
               <button

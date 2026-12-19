@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { HelpCircle, Quote } from 'lucide-react';
+import { HelpCircle } from 'lucide-react';
 import MorphCard from '../components/MorphCard';
 import SlideFrame from '../components/SlideFrame';
 import { slides } from '../data/content';
@@ -7,72 +7,32 @@ import { slides } from '../data/content';
 const meta = slides[4];
 
 const questions = [
-  {
-    n: '01',
-    label: 'Persönlicher und beruflicher Weg',
-    q: 'Wie zeigt der Film Aenne Burdas Kampf um wirtschaftliche Unabhängigkeit trotz persönlicher und gesellschaftlicher Schwierigkeiten?',
-    tags: ['Familie', 'Eigene Firma', 'Wirtschaftliche Selbstständigkeit'],
-  },
-  {
-    n: '02',
-    label: 'Beitrag von Frauen zum Wandel',
-    q: 'Wie zeigt Aenne Burdas Erfolg den Beitrag von Frauen zum wirtschaftlichen Aufschwung und zu gesellschaftlichen Veränderungen im Wirtschaftswunder?',
-    tags: ['Unternehmertum', 'Wirtschaftswunder', 'Gesellschaftlicher Wandel'],
-  },
+  'Wie zeigt der Film Aenne Burda – Die Wirtschaftswunderfrau (2018) Aenne Burdas persönlichen und beruflichen Weg und ihren Kampf um wirtschaftliche Unabhängigkeit trotz persönlicher und gesellschaftlicher Schwierigkeiten?',
+  'Wie zeigt Aenne Burdas Erfolg, dass Frauen zum wirtschaftlichen Aufschwung und zu den gesellschaftlichen Veränderungen in der Bundesrepublik Deutschland während des Wirtschaftswunders beigetragen haben?',
 ];
 
 export default function Slide05Forschungsfragen({ index, total }: { index: number; total: number }) {
   return (
     <SlideFrame meta={meta} index={index} total={total} size="lg">
-      <div className="flex items-center justify-between gap-8">
-        <p className="ts-body max-w-[980px] italic text-ink/60">
-          Zwei Fragen leiten unsere Analyse des Films — eine biografische, eine gesellschaftliche.
-        </p>
-        <span className="pill shrink-0 px-3.5 py-2">
-          <HelpCircle className="h-4 w-4 accent-text" strokeWidth={2.6} />
-          <span className="ts-kicker text-ink/50">Leitfragen</span>
-        </span>
-      </div>
-
-      <div className="my-auto grid grid-cols-2 gap-6">
-        {questions.map((item, i) => (
-          <MorphCard key={item.n} slot={`card-slot-${i + 1}`} className="h-[548px] overflow-hidden">
-            <div className="relative flex h-full flex-col justify-center p-9">
-              <span className="display pointer-events-none absolute -top-3 right-4 text-[190px] leading-none text-ink/[0.055]">
-                {item.n}
+      <div className="flex min-h-0 flex-1 flex-col gap-5">
+        {questions.map((q, i) => (
+          <MorphCard key={i} slot={`card-slot-${i + 1}`} className="min-h-0 flex-1 overflow-hidden" delay={0.08 + i * 0.08}>
+            <div className="relative flex h-full items-center gap-7 px-9 py-6">
+              <span className="accent-grad grid h-[74px] w-[74px] shrink-0 place-items-center rounded-[22px] text-white shadow-[0_18px_34px_-18px_rgba(15,17,21,0.6)]">
+                <HelpCircle className="h-8 w-8" strokeWidth={2.2} />
               </span>
 
-              <div className="relative">
-                <div className="ts-kicker accent-text">Forschungsfrage {item.n}</div>
-                <div className="mt-2.5 flex items-center gap-2.5">
-                  <span className="ts-kicker text-ink/35">Schwerpunkt</span>
-                  <span className="ts-small font-bold text-ink/70">{item.label}</span>
-                </div>
+              <div className="min-w-0 flex-1">
+                <div className="ts-kicker text-accent">Forschungsfrage {String(i + 1).padStart(2, '0')}</div>
+                <motion.p
+                  className="serif mt-2 max-w-[1180px] text-[30px] font-semibold leading-[1.26] tracking-[-0.015em] text-ink"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 + i * 0.08, duration: 0.45 }}
+                >
+                  {q}
+                </motion.p>
               </div>
-
-              <div className="relative mt-7 flex items-start gap-3.5">
-                <Quote className="mt-2 h-6 w-6 shrink-0 accent-text opacity-45" strokeWidth={2.4} />
-                <p className="ts-quote text-ink/90">{item.q}</p>
-              </div>
-
-              <div className="relative mt-7 flex flex-wrap items-center gap-2.5">
-                {item.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-ink/[0.1] bg-[color-mix(in_srgb,var(--accent)_8%,#fff)] px-3.5 py-1.5 text-[15px] font-bold tracking-tight"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <motion.div
-                className="accent-grad absolute bottom-0 left-0 h-[4px] w-full origin-left"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.9, delay: 0.2 + i * 0.1 }}
-              />
             </div>
           </MorphCard>
         ))}
