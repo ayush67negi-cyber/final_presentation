@@ -34,6 +34,9 @@
   --tp-accent: #881337;
   --tp-accent-2: #9F1239;
   --tp-gold: #B45309;
+  --tp-on-accent: #FFFFFF;
+  --tp-glow-a: rgba(30, 41, 59, 0.05);
+  --tp-glow-b: rgba(180, 83, 9, 0.08);
 
   --accent: var(--tp-accent);
   --accent-2: var(--tp-accent-2);
@@ -50,6 +53,9 @@
   --tp-accent: #F43F5E;
   --tp-accent-2: #E11D48;
   --tp-gold: #FBBF24;
+  --tp-on-accent: #12151B;
+  --tp-glow-a: rgba(30, 41, 59, 0.55);
+  --tp-glow-b: rgba(251, 191, 36, 0.08);
 
   color-scheme: dark;
 }
