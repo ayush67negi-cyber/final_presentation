@@ -97,7 +97,7 @@ export default function AdminPanel({ open, onClose }: Props) {
                     cloud === 'online'
                       ? 'bg-canvas text-ink'
                       : cloud === 'offline'
-                        ? 'bg-amber-100 text-amber-700'
+                        ? 'bg-canvas text-gold'
                         : 'bg-line/50 text-ink-2'
                   }`}
                 >
@@ -123,7 +123,7 @@ export default function AdminPanel({ open, onClose }: Props) {
                 </div>
               </div>
               {!isSupabaseConfigured && (
-                <div className="mt-2 flex items-start gap-2 rounded-lg bg-amber-50 p-2 text-[10px] font-medium text-amber-800">
+                <div className="mt-2 flex items-start gap-2 rounded-lg bg-canvas p-2 text-[10px] font-medium text-ink">
                   <AlertTriangle className="mt-[1px] h-3 w-3 shrink-0" strokeWidth={2.6} />
                   Keine Supabase-Zugangsdaten gefunden — Upload ist deaktiviert, die lokalen Bilder funktionieren
                   weiterhin.
