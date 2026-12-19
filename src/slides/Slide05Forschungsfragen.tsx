@@ -18,7 +18,7 @@ export default function Slide05Forschungsfragen({ index, total }: { index: numbe
         {questions.map((q, i) => (
           <MorphCard key={i} slot={`card-slot-${i + 1}`} className="min-h-0 flex-1 overflow-hidden" delay={0.08 + i * 0.08}>
             <div className="relative flex h-full items-center gap-7 px-9 py-6">
-              <span className="accent-grad grid h-[74px] w-[74px] shrink-0 place-items-center rounded-[22px] text-white shadow-[0_18px_34px_-18px_rgba(15,17,21,0.6)]">
+              <span className="accent-grad grid h-[74px] w-[74px] shrink-0 place-items-center rounded-[22px] text-[var(--tp-on-accent)] shadow-[0_18px_34px_-18px_rgba(15,17,21,0.6)]">
                 <HelpCircle className="h-8 w-8" strokeWidth={2.2} />
               </span>
 

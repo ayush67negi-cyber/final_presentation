@@ -66,7 +66,7 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', mode);
     window.localStorage.setItem('burda-theme', mode);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', mode === 'dark' ? '#0F1115' : '#FAF8F5');
+    if (meta) meta.setAttribute('content', mode === 'dark' ? '#0B1120' : '#FAF9F6');
   }, [mode]);
 
   const toggleMode = useCallback(() => setMode((m) => (m === 'dark' ? 'light' : 'dark')), []);
@@ -265,7 +265,7 @@ export default function App() {
   };
 
   return (
-    <main className="relative h-screen w-screen overflow-hidden bg-[#150e12]">
+    <main className="relative h-screen w-screen overflow-hidden bg-[#080C16]">
       <div
         className="absolute left-1/2 top-1/2 ring-1 ring-white/[0.04]"
         style={{

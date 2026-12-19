@@ -17,7 +17,7 @@ function PosterCard() {
       className="relative h-[596px] w-[442px] shrink-0"
     >
       {/* the real Burda Moden 2/1958 cover — bundled in /public so it also works offline */}
-      <div className="absolute inset-0 overflow-hidden rounded-[30px] bg-[#17110F] shadow-[0_50px_100px_-40px_rgba(225,29,72,0.7)] ring-1 ring-white/25">
+      <div className="absolute inset-0 overflow-hidden rounded-[30px] bg-[#0B1120] shadow-[0_50px_100px_-40px_rgba(11,17,32,0.62)] ring-1 ring-white/25">
         <motion.img
           src="/burda-cover.jpg"
           alt="Titelblatt von „Burda Moden“ 2/1958: lächelnde Frau im orangefarbenen Kleid mit einem Strauß gelber Blumen"
@@ -33,7 +33,7 @@ function PosterCard() {
 
         {/* only shown if the file is ever missing — keeps the card from going blank */}
         {coverFailed && (
-          <div className="absolute inset-0 bg-gradient-to-br from-[#B3123C] via-[#E11D48] to-[#FF8A3D]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#1B365D] via-[#24476F] to-[#C59B27]" />
         )}
 
         {/* soft bottom scrim so the stamp + pill stay crisp on the photo */}
@@ -46,7 +46,7 @@ function PosterCard() {
           className="absolute inset-[-16px] rounded-full"
           style={{
             background:
-              'radial-gradient(circle at 50% 50%, rgba(23,17,15,0.46) 0%, rgba(23,17,15,0.32) 46%, rgba(23,17,15,0) 72%)',
+              'radial-gradient(circle at 50% 50%, rgba(11,17,32,0.46) 0%, rgba(11,17,32,0.32) 46%, rgba(11,17,32,0) 72%)',
           }}
         />
         <svg
@@ -72,7 +72,7 @@ function PosterCard() {
       </div>
 
       {/* black pill badge — above the cover */}
-      <div className="absolute -bottom-5 -left-7 z-20 rotate-[-6deg] rounded-full bg-[#17110F] px-6 py-3 text-[13px] font-extrabold tracking-[0.2em] text-[#FFD79A] shadow-xl">
+      <div className="absolute -bottom-5 -left-7 z-20 rotate-[-6deg] rounded-full bg-[#0B1120] px-6 py-3 text-[13px] font-extrabold tracking-[0.2em] text-[#EAB308] shadow-xl">
         GRUPPENFORSCHUNG · I
       </div>
     </motion.div>
@@ -84,7 +84,7 @@ export default function Slide01Title() {
     <div className="absolute inset-0 px-[64px] pb-[58px] pt-[30px]" style={themeVars(meta.theme)}>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="accent-grad grid h-10 w-10 place-items-center rounded-[12px] text-white shadow-md">
+          <span className="accent-grad grid h-10 w-10 place-items-center rounded-[12px] text-[var(--tp-on-accent)] shadow-md">
             <GraduationCap className="h-5 w-5" strokeWidth={2.4} />
           </span>
           <span className="ts-kicker text-ink">Abteilung der Germanistik · Doon Universität, Dehradun</span>
@@ -100,7 +100,7 @@ export default function Slide01Title() {
             transition={{ duration: 0.6 }}
             className="pill px-4 py-2"
           >
-            <span className="h-2 w-2 rounded-full accent-bg" />
+            <span className="h-2 w-2 rounded-full bg-[var(--tp-steel)]" />
             <span className="ts-kicker accent-text">Literatur- &amp; Kulturanalyse · Germanistik</span>
           </motion.div>
 

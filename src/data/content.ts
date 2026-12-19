@@ -1,11 +1,11 @@
-export type ThemeName = 'crimson' | 'gold' | 'teal' | 'cobalt' | 'plum';
+/* One institutional identity only: Oxford navy + antique gold.
+   The per-slide rainbow is gone for good — slides still declare a theme so the
+   type stays honest, but both entries resolve to the same academic palette. */
+export type ThemeName = 'navy' | 'gold';
 
 export const themes: Record<ThemeName, { accent: string; accent2: string; soft: string; glow: string }> = {
-  crimson: { accent: '#E11D48', accent2: '#FF3366', soft: '#FFF1F4', glow: '#FFB3C6' },
-  gold: { accent: '#B45309', accent2: '#F59E0B', soft: '#FFF8EC', glow: '#FFD79A' },
-  teal: { accent: '#0D9488', accent2: '#10B981', soft: '#EFFCF9', glow: '#A7F3D0' },
-  cobalt: { accent: '#2563EB', accent2: '#4F46E5', soft: '#F1F5FF', glow: '#BFD3FF' },
-  plum: { accent: '#9D174D', accent2: '#DB2777', soft: '#FFF0F6', glow: '#FBCFE8' },
+  navy: { accent: '#1B365D', accent2: '#24476F', soft: '#F1F5F9', glow: '#C59B27' },
+  gold: { accent: '#B45309', accent2: '#C59B27', soft: '#FBF6E9', glow: '#E7C6A5' },
 };
 
 export type SlideMeta = {
@@ -25,7 +25,7 @@ export const slides: SlideMeta[] = [
     section: '00',
     sectionLabel: 'Titelfolie',
     title: 'Mehr als Mode',
-    theme: 'crimson',
+    theme: 'navy',
   },
   {
     id: 'einleitung',
@@ -33,7 +33,7 @@ export const slides: SlideMeta[] = [
     sectionLabel: 'Einleitung',
     title: 'Einleitung',
     subtitle: 'Mehr als Mode — Weibliches Unternehmertum im westdeutschen Wirtschaftswunder',
-    theme: 'crimson',
+    theme: 'navy',
   },
   {
     id: 'forschungsstand',
@@ -41,14 +41,14 @@ export const slides: SlideMeta[] = [
     sectionLabel: 'Forschungsstand',
     title: 'Forschungsstand',
     subtitle: 'Im Forschungsstand werden vier Texte zum Film und zu seinem Thema gelesen und analysiert.',
-    theme: 'crimson',
+    theme: 'navy',
   },
   {
     id: 'forschungsluecke',
     section: '03',
     sectionLabel: 'Forschungslücke',
     title: 'Forschungslücke',
-    theme: 'crimson',
+    theme: 'navy',
   },
   {
     id: 'forschungsfragen',
@@ -56,56 +56,56 @@ export const slides: SlideMeta[] = [
     sectionLabel: 'Forschungsfragen',
     title: 'Forschungsfragen',
     subtitle: 'Zwei zentrale Forschungsfragen',
-    theme: 'crimson',
+    theme: 'navy',
   },
   {
     id: 'hauptteil-1a',
     section: '05',
     sectionLabel: 'Nachkriegszeit',
     title: 'Hauptteil 1 A',
-    theme: 'crimson',
+    theme: 'navy',
   },
   {
     id: 'hauptteil-1b',
     section: '06',
     sectionLabel: 'Hauptteil 1 · A',
     title: 'Aenne Burda: Kampf, Freiheit & Filmszenen',
-    theme: 'crimson',
+    theme: 'navy',
   },
   {
     id: 'hauptteil-2a',
     section: '07',
     sectionLabel: 'Konsumkultur',
     title: 'Hauptteil 2 B',
-    theme: 'crimson',
+    theme: 'navy',
   },
   {
     id: 'hauptteil-2b',
     section: '07',
     sectionLabel: 'Internationales Image',
     title: 'Hauptteil 2 B',
-    theme: 'crimson',
+    theme: 'navy',
   },
   {
     id: 'fazit',
     section: '08',
     sectionLabel: 'Zusammenfassung',
     title: 'Schluss',
-    theme: 'crimson',
+    theme: 'navy',
   },
   {
     id: 'literatur',
     section: '08',
     sectionLabel: 'Literaturverzeichnis',
     title: 'Literaturverzeichnis',
-    theme: 'teal',
+    theme: 'navy',
   },
   {
     id: 'danke',
     section: '09',
     sectionLabel: 'Vielen Dank',
     title: 'Vielen Dank',
-    theme: 'crimson',
+    theme: 'navy',
   },
 ];
 

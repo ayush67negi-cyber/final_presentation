@@ -16,7 +16,7 @@ export default function Slide11Literatur({ index, total }: { index: number; tota
     <SlideFrame meta={meta} index={index} total={total} size="lg">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-lg text-white accent-grad shadow-sm">
+          <span className="grid h-8 w-8 place-items-center rounded-lg text-[var(--tp-on-accent)] accent-grad shadow-sm">
             <BookMarked className="h-4 w-4" strokeWidth={2.6} />
           </span>
           <span className="ts-kicker text-ink-2">Zehn Quellen · Primär- und Forschungsliteratur</span>

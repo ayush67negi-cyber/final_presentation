@@ -5,7 +5,7 @@ import type { ThemeName } from '../data/content';
  * The deck now uses ONE restrained editorial accent per mode instead of a
  * rotating per-slide rainbow. Slides still call themeVars(meta.theme) so the
  * `--accent` custom property is always defined, but it resolves to the
- * mode-aware token (light: deep burgundy, dark: luminous crimson).
+ * mode-aware token (light: Oxford navy, dark: luminous gold).
  */
 export function themeVars(_name?: ThemeName): CSSProperties {
   return {

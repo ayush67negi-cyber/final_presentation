@@ -27,7 +27,7 @@ export default function Slide06Nachkrieg({ index, total }: { index: number; tota
       <div className="flex min-h-0 flex-1 flex-col gap-5">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="h-2.5 w-2.5 rounded-full accent-bg" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--tp-steel)]" />
             <span className="ts-kicker text-accent">Nach 1945</span>
           </div>
 
@@ -67,7 +67,7 @@ export default function Slide06Nachkrieg({ index, total }: { index: number; tota
               <MorphCard key={r.name} slot={`card-slot-${i + 1}`} className="overflow-hidden" delay={0.25 + i * 0.08}>
                 <div className="flex h-full flex-col justify-center p-8">
                   <div className="flex items-start justify-between">
-                    <span className="accent-grad grid h-[60px] w-[60px] place-items-center rounded-[16px] text-white shadow-[0_16px_30px_-16px_rgba(15,17,21,0.6)]">
+                    <span className="accent-grad grid h-[60px] w-[60px] place-items-center rounded-[16px] text-[var(--tp-on-accent)] shadow-[0_16px_30px_-16px_rgba(15,17,21,0.6)]">
                       <r.icon className="h-7 w-7" strokeWidth={2.2} />
                     </span>
                     <span className="tnum serif text-[30px] font-bold leading-none text-accent">

@@ -36,7 +36,7 @@ export default function Slide02Einleitung({ index, total }: { index: number; tot
           <MorphCard key={c.n} slot={`card-slot-${i + 1}`} className="h-[560px] overflow-hidden" delay={0.08 + i * 0.07}>
             <div className="flex h-full flex-col justify-center p-8">
               <div className="flex items-center justify-between">
-                <span className="accent-grad grid h-[60px] w-[60px] place-items-center rounded-[16px] text-white shadow-[0_16px_30px_-16px_rgba(15,17,21,0.6)]">
+                <span className="accent-grad grid h-[60px] w-[60px] place-items-center rounded-[16px] text-[var(--tp-on-accent)] shadow-[0_16px_30px_-16px_rgba(15,17,21,0.6)]">
                   <c.icon className="h-7 w-7" strokeWidth={2.1} />
                 </span>
                 <span className="tnum serif text-[34px] font-bold leading-none text-accent">{c.n}</span>
@@ -54,7 +54,7 @@ export default function Slide02Einleitung({ index, total }: { index: number; tot
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4 + i * 0.08 }}
               >
-                <span className="h-2 w-2 rounded-full accent-bg" />
+                <span className="h-2 w-2 rounded-full bg-[var(--tp-steel)]" />
                 <span className="ts-small font-bold text-ink-2">
                   {['Politik & Wirtschaft', 'Quelle & Medium', 'Rezeption heute'][i]}
                 </span>

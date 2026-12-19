@@ -17,26 +17,26 @@
   --color-accent-2: var(--tp-accent-2);
   --color-gold: var(--tp-gold);
 
-  --color-ivory: #faf8f5;
-  --color-crimson: #881337;
-  --color-teal: #0d9488;
-  --color-emerald: #10b981;
-  --color-cobalt: #2563eb;
+  --color-gold-2: var(--tp-gold-2);
+  --color-steel: var(--tp-steel);
 }
 
 /* ————— editorial palette: one restrained accent per mode ————— */
 :root {
-  --tp-canvas: #FAF8F5;
+  /* alabaster ground, Oxford-navy primary, antique gold secondary */
+  --tp-canvas: #FAF9F6;
   --tp-surface: #FFFFFF;
-  --tp-line: #E5E0D8;
+  --tp-line: #E2E8F0;
   --tp-ink: #0F172A;
   --tp-ink-2: #1E293B;
-  --tp-accent: #881337;
-  --tp-accent-2: #9F1239;
+  --tp-accent: #1B365D;
+  --tp-accent-2: #24476F;
   --tp-gold: #B45309;
+  --tp-gold-2: #C59B27;
+  --tp-steel: #334155;
   --tp-on-accent: #FFFFFF;
-  --tp-glow-a: rgba(30, 41, 59, 0.05);
-  --tp-glow-b: rgba(180, 83, 9, 0.08);
+  --tp-glow-a: rgba(27, 54, 93, 0.06);
+  --tp-glow-b: rgba(197, 155, 39, 0.08);
 
   --accent: var(--tp-accent);
   --accent-2: var(--tp-accent-2);
@@ -45,17 +45,20 @@
 }
 
 :root[data-theme='dark'] {
-  --tp-canvas: #0F1115;
-  --tp-surface: #1A1D24;
-  --tp-line: #2D313B;
+  /* midnight navy ground, luminous gold primary, steel blue detail */
+  --tp-canvas: #0B1120;
+  --tp-surface: #131C31;
+  --tp-line: #26334D;
   --tp-ink: #FFFFFF;
   --tp-ink-2: #E2E8F0;
-  --tp-accent: #F43F5E;
-  --tp-accent-2: #E11D48;
+  --tp-accent: #F59E0B;
+  --tp-accent-2: #EAB308;
   --tp-gold: #FBBF24;
-  --tp-on-accent: #12151B;
-  --tp-glow-a: rgba(30, 41, 59, 0.55);
-  --tp-glow-b: rgba(251, 191, 36, 0.08);
+  --tp-gold-2: #D97706;
+  --tp-steel: #60A5FA;
+  --tp-on-accent: #0B1120;
+  --tp-glow-a: rgba(30, 58, 138, 0.14);
+  --tp-glow-b: rgba(217, 119, 6, 0.10);
 
   color-scheme: dark;
 }
@@ -72,14 +75,14 @@ body,
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background: #0b0c0f;
+  background: #080C16;
   font-family: var(--font-sans);
   color: var(--color-ink);
 }
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--tp-on-accent);
 }
 
 button {
@@ -137,8 +140,8 @@ button {
   border-radius: 26px;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 22px 48px -32px rgba(23, 17, 15, 0.32),
-    0 3px 10px -6px rgba(23, 17, 15, 0.12);
+    0 22px 48px -32px rgba(11, 17, 32, 0.32),
+    0 3px 10px -6px rgba(11, 17, 32, 0.12);
 }
 
 .card-hover {
@@ -153,7 +156,7 @@ button {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
     0 34px 70px -38px color-mix(in srgb, var(--accent) 55%, transparent),
-    0 6px 16px -10px rgba(23, 17, 15, 0.18);
+    0 6px 16px -10px rgba(11, 17, 32, 0.18);
 }
 
 .pill {
@@ -162,7 +165,7 @@ button {
   gap: 8px;
   background: color-mix(in srgb, var(--color-surface) 82%, transparent);
   border: 1px solid var(--color-line);
-  box-shadow: 0 8px 24px -18px rgba(23, 17, 15, 0.5);
+  box-shadow: 0 8px 24px -18px rgba(11, 17, 32, 0.5);
   backdrop-filter: blur(14px) saturate(150%);
   border-radius: 999px;
 }
@@ -207,7 +210,7 @@ button {
   overflow: hidden;
   border: 1px solid var(--color-line);
   background: var(--color-surface);
-  box-shadow: 0 20px 40px -30px rgba(23, 17, 15, 0.45);
+  box-shadow: 0 20px 40px -30px rgba(11, 17, 32, 0.45);
   transition:
     transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.4s ease;
@@ -237,7 +240,7 @@ button {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(120% 100% at 50% 0%, transparent 55%, rgba(23, 17, 15, 0.05) 100%);
+  background: radial-gradient(120% 100% at 50% 0%, transparent 55%, rgba(11, 17, 32, 0.05) 100%);
 }
 
 /* ————— dark-mode texture tuning ————— */
@@ -251,7 +254,7 @@ button {
 
 /* ————— lightbox ————— */
 .lightbox-backdrop {
-  background: rgba(21, 14, 18, 0.72);
+  background: rgba(6, 10, 20, 0.74);
   backdrop-filter: blur(18px) saturate(120%);
 }
 

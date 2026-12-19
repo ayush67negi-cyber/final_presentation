@@ -27,7 +27,7 @@ export default function SlideHeader({ meta, index, total, size = 'md' }: Props) 
           <motion.div
             layoutId="section-badge"
             transition={{ type: 'spring', stiffness: 210, damping: 26 }}
-            className="accent-grad grid h-[76px] w-[76px] shrink-0 place-items-center rounded-[22px] text-white shadow-[0_20px_38px_-20px_rgba(15,17,21,0.55)]"
+            className="accent-grad grid h-[76px] w-[76px] shrink-0 place-items-center rounded-[22px] text-[var(--tp-on-accent)] shadow-[0_20px_38px_-20px_rgba(15,17,21,0.55)]"
           >
             <span className="tnum text-[28px] leading-none font-semibold" style={{ fontFamily: 'var(--font-serif)' }}>
               {meta.section}

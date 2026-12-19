@@ -10,7 +10,7 @@ import {
   MousePointerClick,
   Sun,
 } from 'lucide-react';
-import { slides, themes } from '../data/content';
+import { slides } from '../data/content';
 
 type Props = {
   index: number;
@@ -61,7 +61,6 @@ export default function Chrome({
   mode,
   onToggleMode,
 }: Props) {
-  const theme = themes[slides[index].theme];
   const progress = ((index + 1) / total) * 100;
 
   return (
@@ -70,7 +69,7 @@ export default function Chrome({
       <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[85] h-[3px] bg-black/10">
         <motion.div
           className="h-full origin-left"
-          style={{ background: `linear-gradient(90deg, ${theme.accent}, ${theme.accent2}, #FFB703)` }}
+          style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2), var(--gold))' }}
           animate={{ width: `${progress}%` }}
           transition={{ type: 'spring', stiffness: 140, damping: 24 }}
         />
@@ -86,7 +85,7 @@ export default function Chrome({
           className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex items-end justify-between px-4 pb-3 pt-12"
         >
           {/* controls */}
-          <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/10 bg-[#17110F]/85 p-1 shadow-2xl backdrop-blur-xl">
+          <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/10 bg-[#0B1120]/85 p-1 shadow-2xl backdrop-blur-xl">
             <IconButton label="Folienübersicht (G)" onClick={onToggleOverview}>
               <LayoutGrid className="h-4 w-4" strokeWidth={2.2} />
             </IconButton>
@@ -118,7 +117,7 @@ export default function Chrome({
             <div className="hidden max-w-[280px] truncate text-[10.5px] font-semibold text-white/80 md:block">
               {slides[index].sectionLabel}
             </div>
-            <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#17110F]/85 p-1 shadow-2xl backdrop-blur-xl">
+            <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0B1120]/85 p-1 shadow-2xl backdrop-blur-xl">
               <button
                 type="button"
                 onClick={onPrev}

@@ -14,7 +14,7 @@ export default function Slide12Danke({ index, total, onRestart }: Props) {
   return (
     <div
       className="absolute inset-0 overflow-hidden px-[64px] pb-[58px] pt-[30px]"
-      style={themeVars('crimson')}
+      style={themeVars('navy')}
     >
       {/* ——— calm ivory / obsidian ground with a navy + gold ambient glow ——— */}
       <div
@@ -109,7 +109,7 @@ export default function Slide12Danke({ index, total, onRestart }: Props) {
             transition={{ type: 'spring', stiffness: 200, damping: 26 }}
             className="pill px-5 py-2.5"
           >
-            <span className="accent-grad grid h-7 w-7 place-items-center rounded-full text-white">
+            <span className="accent-grad grid h-7 w-7 place-items-center rounded-full text-[var(--tp-on-accent)]">
               <GraduationCap className="h-4 w-4" strokeWidth={2.5} />
             </span>
             <span className="ts-kicker text-[13px] text-ink">
